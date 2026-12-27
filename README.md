@@ -1,6 +1,6 @@
 # Academic & Exams Operations Hub — Interactive Prototype
 
-![Academic & Exams Operations Hub Cover](./cover.png)
+![Academic & Exams Operations Hub Cover](./cover.jpg)
 
 A **bilingual (English / Arabic)** interactive portfolio case study demonstrating how K–12 academic and examination operations (Grades 7–12) can streamline missed-exam tracking, conflict-free make-up scheduling, international exam readiness, student conduct synchronization, self-service requests, and **Data Wise** operational analytics.
 
