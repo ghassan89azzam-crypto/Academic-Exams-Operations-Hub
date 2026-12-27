@@ -38,11 +38,11 @@ A **bilingual (English / Arabic)** interactive portfolio case study demonstratin
 
 | Student ID | Demo Profile | Scenario |
 | :--- | :--- | :--- |
-| `2026071` | Tariq Al-Mansoor (`10-A`) | High Risk — 4 missed exams, Lunch & After School Detention conflicts, O Level / AS / SAT / TOEFL |
-| `2026082` | Sara Al-Kuwari (`12-B`) | University Track — A Level / AP / SAT / TOEFL, pending Course Drop request |
-| `2026093` | Omar Al-Dosari (`8-C`) | Watchlist — 2 missed exams, Lunch Time Detention |
-| `2026104` | Lina Haddad (`11-A`) | On Track — 0 missed exams, approved suggestion ticket |
-| `2026115` | Yousef Al-Khalidi (`9-B`) | High Risk — 3 missed exams, 2 No-Shows escalated to Conduct Office |
+| `2026071` | Kamel (`10-A`) | High Risk — 4 missed exams, Lunch & After School Detention conflicts, O Level / AS / SAT / TOEFL |
+| `2026082` | Robert (`12-B`) | University Track — A Level / AP / SAT / TOEFL, pending Course Drop request |
+| `2026093` | Angelina (`8-C`) | Watchlist — 2 missed exams, Lunch Time Detention |
+| `2026104` | Sophia (`11-A`) | On Track — 0 missed exams, approved suggestion ticket |
+| `2026115` | Kamel (`9-B`) | High Risk — 3 missed exams, 2 No-Shows escalated to Conduct Office |
 
 *(Demo PINs match the 4-digit code displayed in the PIN modal when PIN Lock is enabled under Privacy settings.)*
 
