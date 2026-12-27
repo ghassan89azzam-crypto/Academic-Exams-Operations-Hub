@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic &amp; Exams Operations Hub — Interactive Prototype | Ghassan Azzam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-size='22' font-weight='800' fill='%232dd4bf' text-anchor='middle'%3EAEO%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive bilingual (EN/AR) K–12 academic operations portfolio prototype: conflict-free make-up exam scheduling, international exam tracking (O/AS/A Level, AP, SAT, TOEFL), conduct sync, course drop workflow, and Data Wise analytics. Designed by Ghassan Azzam." />
+  <meta property="og:title" content="Academic & Exams Operations Hub — Interactive Prototype" />
+  <meta property="og:description" content="A bilingual K–12 academic & exam operations case study with conflict-free scheduling, digital QR passes, international exam tracking, and Data Wise analytics. Concept by Ghassan Azzam." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Academic & Exams Operations Hub — Interactive Prototype" />
+  <meta name="twitter:description" content="Interactive bilingual (EN/AR) K–12 academic & exams operations prototype designed by Ghassan Azzam." />
+  <meta name="twitter:image" content="./cover.png" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #eef2f6;
+      --card: #ffffff;
+      --border: #d8e0ea;
+      --border-soft: #e6ebf2;
+      --fg: #0f172a;
+      --muted: #52627a;
+      --primary: #0f172a;
+      --primary-fg: #ffffff;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --accent-fg: #0f766e;
+      --secondary: #e8edf4;
+      --secondary-fg: #1e293b;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --c1: #0f172a;
+      --c2: #0d9488;
+      --c3: #2563eb;
+      --c4: #d97706;
+      --c5: #475569;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #151e30;
+      --border: #263248;
+      --border-soft: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-fg: #042f2e;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-fg: #5eead4;
+      --secondary: #1e293b;
+      --secondary-fg: #e2e8f0;
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --error: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --info: #60a5fa;
+      --info-bg: rgba(59, 130, 246, 0.14);
+      --c1: #38bdf8;
+      --c2: #2dd4bf;
+      --c3: #60a5fa;
+      --c4: #fbbf24;
+      --c5: #94a3b8;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-fg); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container { max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .container { padding: 0 12px; } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Top Disclaimer Bar */
+    .portfolio-strip {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+    .portfolio-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .portfolio-strip a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--primary); color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .brand-sub { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Mode segmented switch */
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Deadlines strip */
+    .deadlines-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 6px 16px;
+    }
+    .deadlines-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; gap: 10px; font-size: 12px;
+    }
+    .deadlines-scroll {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .deadlines-scroll::-webkit-scrollbar { display: none; }
+    .deadline-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-fg); border-color: transparent;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--primary); }
+    .btn-accent {
+      background: var(--accent-soft); color: var(--accent-fg); border-color: var(--accent);
+    }
+    .btn-secondary {
+      background: var(--secondary); color: var(--secondary-fg); border-color: var(--border);
+    }
+    .btn-success {
+      background: var(--success-bg); color: var(--success); border-color: var(--success);
+    }
+    .btn-danger {
+      background: var(--error-bg); color: var(--error); border-color: var(--error);
+    }
+    .btn-lg { padding: 11px 20px; font-size: 14px; border-radius: 10px; }
+
+    /* Cards & Surfaces */
+    main { flex: 1; padding: 18px 0 36px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px 18px; }
+    .card-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 700; }
+    .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .inset {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    /* Lookup Hero */
+    .lookup-box { max-width: 720px; margin: 18px auto 0; padding: 28px; }
+    @media (max-width: 600px) { .lookup-box { padding: 18px; margin-top: 8px; } }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; color: var(--accent-fg);
+      background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lookup-title { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .lookup-desc { margin: 0; font-size: 14px; color: var(--muted); max-width: 560px; }
+    .lookup-form { display: flex; gap: 10px; margin-top: 18px; }
+    @media (max-width: 520px) { .lookup-form { flex-direction: column; } }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      font-size: 13px; font-family: inherit;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid var(--accent); outline-offset: -1px;
+    }
+    .input-lg { padding: 11px 14px; font-size: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .demo-btn {
+      width: 100%; text-align: start; padding: 11px 12px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .demo-btn:hover { background: var(--surface); border-color: var(--accent); }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-success { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+    .badge-warning { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+    .badge-error { color: var(--error); border-color: var(--error); background: var(--error-bg); }
+    .badge-info { color: var(--info); border-color: var(--info); background: var(--info-bg); }
+    .badge-muted { color: var(--muted); border-color: var(--border); background: var(--surface); }
+    .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+
+    /* Tabs */
+    .tab-strip {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--fg); background: var(--surface); }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+    .tab-count {
+      padding: 1px 6px; border-radius: 999px; font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface); color: var(--fg);
+    }
+    .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+    /* KPIs */
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 4px; line-height: 1.15; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      background: var(--surface); color: var(--muted);
+      font-size: 12px; font-weight: 700; text-align: start;
+      padding: 9px 12px; border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td, tbody th {
+      padding: 10px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    /* Progress bar */
+    .progress { flex: 1; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; min-width: 72px; }
+    .progress-bar { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Timetable Grid */
+    .tt-table th, .tt-table td { border: 1px solid var(--border-soft); padding: 6px; vertical-align: top; }
+    .tt-table thead th { text-align: center; }
+    .tt-slot {
+      width: 100%; text-align: start; padding: 7px 8px; border-radius: 8px;
+      border: 1px solid transparent; font-size: 12px; display: block;
+    }
+    .tt-free {
+      background: var(--success-bg); border-color: var(--success); color: var(--fg); cursor: pointer;
+    }
+    .tt-free:hover:not(:disabled) { transform: translateY(-1px); }
+    .tt-free:disabled { opacity: 0.6; cursor: not-allowed; }
+    .tt-booked {
+      background: var(--info-bg); border-color: var(--info); color: var(--fg); cursor: pointer;
+    }
+    .tt-detention {
+      background: var(--error-bg); border-color: var(--error); color: var(--fg);
+    }
+    .tt-blocked {
+      background: var(--surface); color: var(--muted);
+    }
+    .slot-rec {
+      text-align: start; padding: 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      cursor: pointer; transition: 0.14s ease;
+    }
+    .slot-rec:hover { border-color: var(--success); background: var(--success-bg); transform: translateY(-1px); }
+
+    /* Avatar */
+    .avatar {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: var(--accent-soft); color: var(--accent-fg);
+      border: 1px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; flex-shrink: 0;
+      direction: ltr; unicode-bidi: isolate;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 560px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: fadeUp 0.18s ease-out;
+    }
+    .modal-sm { max-width: 400px; }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft);
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 4px 0; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 600; text-align: end; }
+
+    /* Toast */
+    #toastWrap {
+      position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 80;
+      display: flex; flex-direction: column; gap: 8px; max-width: 320px;
+    }
+    .toast {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 13px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow);
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeUp 0.2s ease-out; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff !important; color: #111827 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      @page { margin: 12mm; }
+    }
+    .qr-box {
+      width: 126px; height: 126px; margin: 0 auto;
+      background: #ffffff; border: 1px solid #d8e0ea; border-radius: 10px; padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="no-print" style="display:flex; flex-direction:column; min-height:100vh;">
+
+    <!-- Portfolio Disclaimer Banner -->
+    <div class="portfolio-strip">
+      <div class="portfolio-strip-inner">
+        <span id="stripText"></span>
+        <div class="row" style="gap:12px;">
+          <button onclick="openAboutModal()" style="background:none;border:0;color:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;" id="stripAboutBtn"></button>
+          <a href="https://linkedin.com/in/ghassan-azzam-366b38b7" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark">AEO</div>
+          <div>
+            <h1 id="brandTitle" class="brand-title"></h1>
+            <p id="brandSub" class="brand-sub"></p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="seg" role="tablist">
+            <button id="modeStudentBtn" onclick="setMode('student')"></button>
+            <button id="modeAdminBtn" onclick="setMode('admin')"></button>
+          </div>
+
+          <span id="kioskPill" class="badge badge-warning hidden mono">
+            <span id="kioskLabel"></span>
+            <strong id="kioskCountdown">45s</strong>
+          </span>
+
+          <button onclick="openAboutModal()" id="aboutBtn" class="btn btn-accent"></button>
+          <button onclick="toggleModal('settingsModal', true)" id="settingsBtn" class="btn"></button>
+          <button onclick="toggleTheme()" id="themeBtn" class="btn" aria-label="Toggle theme">🌙</button>
+          <button onclick="toggleLang()" id="langBtn" class="btn btn-secondary">العربية</button>
+        </div>
+      </div>
+
+      <div id="deadlinesBanner" class="deadlines-bar">
+        <div class="deadlines-inner">
+          <strong id="deadlinesTitle" style="color:var(--warning);flex-shrink:0;"></strong>
+          <div class="deadlines-scroll">
+            <div id="deadlinesList" class="row" style="flex-wrap:nowrap;"></div>
+          </div>
+          <button onclick="document.getElementById('deadlinesBanner').classList.add('hidden')" class="btn" style="padding:2px 8px;flex-shrink:0;" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <div class="container">
+        <section id="studentView" class="stack fade-in"></section>
+        <section id="adminView" class="stack hidden fade-in"></section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <span id="footerText"></span>
+        <div class="row">
+          <span>Ghassan Azzam ·</span>
+          <a href="https://linkedin.com/in/ghassan-azzam-366b38b7" target="_blank" rel="noopener noreferrer">linkedin.com/in/ghassan-azzam-366b38b7</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALS -->
+  <div id="aboutModal" class="no-print modal-backdrop" onclick="if(event.target===this)toggleModal('aboutModal',false)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="aboutModalTitle"></h3>
+        <button onclick="toggleModal('aboutModal', false)" class="btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <div id="aboutModalBody" class="stack-sm text-sm"></div>
+    </div>
+  </div>
+
+  <div id="passModal" class="no-print modal-backdrop" onclick="if(event.target===this)toggleModal('passModal',false)">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="passModalTitle"></h3>
+        <button onclick="toggleModal('passModal', false)" class="btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <div id="passModalBody"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft);">
+        <button onclick="printCurrentPass()" id="printPassBtn" class="btn btn-primary"></button>
+        <button onclick="toggleModal('passModal', false)" id="closePassBtn" class="btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookModal" class="no-print modal-backdrop" onclick="if(event.target===this)toggleModal('bookModal',false)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="bookModalTitle"></h3>
+        <button onclick="toggleModal('bookModal', false)" class="btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <div id="bookModalBody" class="stack-sm"></div>
+    </div>
+  </div>
+
+  <div id="pinModal" class="no-print modal-backdrop" onclick="if(event.target===this)toggleModal('pinModal',false)">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="pinModalTitle"></h3>
+        <button onclick="toggleModal('pinModal', false)" class="btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <p id="pinModalDesc" class="text-xs muted" style="margin:0 0 12px;"></p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="input input-lg" style="text-align:center;letter-spacing:0.35em;" placeholder="••••" onkeydown="if(event.key==='Enter')verifyPin()" />
+      <p id="pinError" class="text-xs hidden" style="color:var(--error);margin:8px 0 0;"></p>
+      <div class="row-between" style="margin-top:14px;">
+        <span id="pinHint" class="text-xs muted mono"></span>
+        <button onclick="verifyPin()" id="pinSubmitBtn" class="btn btn-primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="no-print modal-backdrop" onclick="if(event.target===this)toggleModal('settingsModal',false)">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="settingsTitle"></h3>
+        <button onclick="toggleModal('settingsModal', false)" class="btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <div id="settingsBody" class="stack-sm text-xs"></div>
+    </div>
+  </div>
+
+  <div id="printArea" class="print-only" style="padding:20px;"></div>
+  <div id="toastWrap" class="no-print"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIG & BELL SCHEDULE (07:00 – 14:20 + AFTER SCHOOL)
+    // =========================================================================
+    const STORAGE_KEY = 'aeo_hub_portfolio_v1';
+    const THEME_KEY = 'aeo_hub_theme_v1';
+
+    const DAYS = [
+      { id: 'Sun', ar: 'الأحد', en: 'Sunday' },
+      { id: 'Mon', ar: 'الاثنين', en: 'Monday' },
+      { id: 'Tue', ar: 'الثلاثاء', en: 'Tuesday' },
+      { id: 'Wed', ar: 'الأربعاء', en: 'Wednesday' },
+      { id: 'Thu', ar: 'الخميس', en: 'Thursday' }
+    ];
+
+    const PERIODS = [
+      { id: 'P1', time: '07:00–07:45', type: 'class', ar: 'الحصة 1', en: 'Period 1', roomCap: 18 },
+      { id: 'P2', time: '07:45–08:30', type: 'class', ar: 'الحصة 2', en: 'Period 2', roomCap: 18 },
+      { id: 'P3', time: '08:30–09:15', type: 'class', ar: 'الحصة 3', en: 'Period 3', roomCap: 18 },
+      { id: 'BRK', time: '09:15–09:40', type: 'break', ar: 'الاستراحة الصباحية', en: 'Morning Break', roomCap: 12 },
+      { id: 'P4', time: '09:40–10:25', type: 'class', ar: 'الحصة 4', en: 'Period 4', roomCap: 18 },
+      { id: 'P5', time: '10:25–11:10', type: 'class', ar: 'الحصة 5', en: 'Period 5', roomCap: 18 },
+      { id: 'P6', time: '11:10–11:55', type: 'class', ar: 'الحصة 6', en: 'Period 6', roomCap: 18 },
+      { id: 'LUN', time: '11:55–12:30', type: 'break', ar: 'استراحة الغداء', en: 'Lunch Break', roomCap: 14 },
+      { id: 'P7', time: '12:30–13:15', type: 'class', ar: 'الحصة 7', en: 'Period 7', roomCap: 18 },
+      { id: 'P8', time: '13:15–14:00', type: 'class', ar: 'الحصة 8', en: 'Period 8', roomCap: 18 },
+      { id: 'ADV', time: '14:00–14:20', type: 'free', ar: 'نشاط/مرشد', en: 'Advisory/Flex', roomCap: 10 },
+      { id: 'AFT', time: '14:30–15:30', type: 'after', ar: 'بعد المدرسة', en: 'After School', roomCap: 25 }
+    ];
+
+    const DEADLINES = [
+      { labelAr: 'آخر موعد لإسقاط مادة (Drop)', labelEn: 'Course Drop Deadline', date: '2027-01-14', urgent: true },
+      { labelAr: 'إغلاق إعادة امتحانات الفصل الثاني', labelEn: 'Term 2 Make-up Cutoff', date: '2027-01-21', urgent: true },
+      { labelAr: 'تسجيل SAT مارس', labelEn: 'SAT March Registration', date: '2027-02-05', urgent: false },
+      { labelAr: 'تأكيد تسجيل AP', labelEn: 'AP Exam Confirmation', date: '2027-02-12', urgent: false },
+      { labelAr: 'إدخال مواد O / AS / A Level', labelEn: 'O / AS / A Level Entries', date: '2027-02-18', urgent: false },
+      { labelAr: 'جلسة TOEFL القادمة', labelEn: 'Next TOEFL Session', date: '2027-02-27', urgent: false }
+    ];
+
+    const INTL_TYPES = ['O Level', 'AS', 'A Level', 'AP', 'SAT', 'TOEFL'];
+    const CORE_UNIVERSITY_SUBJECTS = new Set(['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Calculus', 'Economics']);
+
+    // =========================================================================
+    // I18N (EN DEFAULT FOR LINKEDIN + AR TOGGLE)
+    // =========================================================================
+    const T = {
+      en: {
+        stripText: 'Portfolio Case Study · Interactive Prototype with 100% synthetic demo data — Designed by Ghassan Azzam',
+        stripAbout: 'About Case Study',
+        brandTitle: 'Academic & Exams Operations Hub',
+        brandSub: 'Grades 7–12 · School Hours 07:00 – 14:20 · Interactive Prototype',
+        aboutBtn: 'Case Study',
+        studentMode: 'Student Portal',
+        adminMode: 'Officer & Data Wise',
+        settings: 'Privacy',
+        deadlines: 'Deadlines:',
+        footer: 'Interactive K–12 Operations Portfolio Prototype (client-side demo, localStorage persistence, synthetic data only).',
+        kioskLabel: 'Auto-logout:',
+        heroEyebrow: 'Self-Service Academic Portal · Concept Prototype',
+        searchTitle: 'Student Record Lookup',
+        searchDesc: 'Enter a demo Student ID to explore grades, missed exams, conflict-free make-up slots, international exams, conduct sync, and self-service requests.',
+        searchPlaceholder: 'e.g. 2026071',
+        searchBtn: 'Open Profile',
+        quickSamples: 'Try a synthetic demo student profile:',
+        notFound: 'Student ID not found. Try a demo ID or import a CSV in the Officer dashboard.',
+        pinTitle: 'Student PIN Verification',
+        pinDesc: 'Privacy protection is enabled. Enter the 4-digit PIN to view this student record.',
+        pinHint: 'Demo PIN:',
+        pinWrong: 'Incorrect PIN. Please try again.',
+        pinSubmit: 'Unlock',
+        settingsTitle: 'Privacy & Operational Settings',
+        kioskToggleTitle: 'Kiosk Auto-Logout (45s)',
+        kioskToggleDesc: 'Clears the active student profile automatically after inactivity on shared school devices.',
+        pinToggleTitle: 'Require Student PIN on Lookup',
+        pinToggleDesc: 'Prompts for a 4-digit PIN after Student ID to protect peer privacy.',
+        resetDataBtn: 'Reset Demo Data',
+        resetConfirm: 'Click again to confirm reset',
+        resetDone: 'Demo data restored successfully',
+        switchStudent: 'Switch Student',
+        printSlip: 'Print Status Slip',
+        gradeLabel: 'Grade',
+        advisorLabel: 'Academic Advisor',
+        riskHigh: 'High Risk (3+ Missed)',
+        riskWatch: 'Watchlist',
+        riskClear: 'On Track',
+        noShowAlert: 'No-Shows:',
+        tabs: {
+          overview: 'Overview',
+          exams: 'Exams & Grades',
+          scheduler: 'Smart Scheduler',
+          intl: 'International Exams',
+          discipline: 'Discipline',
+          requests: 'Requests & Complaints'
+        },
+        kpiAvg: 'Overall Average',
+        kpiMissed: 'Missed Exams',
+        kpiIncomplete: 'Incomplete Subjects',
+        kpiDiscipline: 'Active Conduct / Detention',
+        urgentLabel: 'Urgent',
+        criticalLabel: 'Critical',
+        normalLabel: 'Normal',
+        completedLabel: 'Completed',
+        missedLabel: 'Missed',
+        bookedLabel: 'Booked',
+        priorityAlerts: 'Priority Action Alerts',
+        noAlerts: 'No urgent alerts right now — student record is on track.',
+        subjectMatrix: 'Subject Completion Status',
+        subjectCol: 'Subject',
+        avgCol: 'Average',
+        examsProgressCol: 'Exams Progress',
+        statusCol: 'Status',
+        statusComplete: 'Complete',
+        statusIncomplete: 'Incomplete',
+        statusCritical: 'Critical',
+        filterAll: 'All',
+        allSubjects: 'All Subjects',
+        bookNow: 'Book Make-up',
+        viewPass: 'Exam Pass',
+        dueLabel: 'Deadline',
+        typeCol: 'Type',
+        dateCol: 'Date',
+        scoreCol: 'Score',
+        actionCol: 'Action',
+        passTitle: 'Digital Make-up Exam Pass',
+        printPass: 'Print Pass',
+        close: 'Close',
+        passStudent: 'Student',
+        passId: 'Student ID',
+        passSubject: 'Subject / Exam',
+        passSchedule: 'Day & Time',
+        passRoom: 'Room / Invigilator',
+        passVerifyNote: 'Present this digital pass to your teacher or exam invigilator upon entry.',
+        schedulerTitle: 'Smart Make-up Exam Scheduler',
+        schedulerSub: 'Reads the student timetable (07:00 – 14:20 + after school) and prevents conflicts with classes, detention, international exams, and room capacity.',
+        selectMissedExam: 'Choose a missed exam to schedule:',
+        noMissedToBook: 'No unbooked missed exams right now!',
+        recommendedSlots: 'Top Conflict-Free Recommendations',
+        freeSlot: 'Free Period',
+        breakSlot: 'Break / Lunch',
+        afterSlot: 'After School',
+        classSlot: 'Class',
+        detentionSlot: 'Detention',
+        bookedSlot: 'Booked Exam',
+        conflictLimit: 'Daily Limit',
+        conflictIntl: 'Intl Exam Buffer',
+        conflictFull: 'Room Full',
+        seatsLeft: 'seats left',
+        legendTitle: 'Legend:',
+        bookConfirmTitle: 'Confirm Make-up Exam Booking',
+        confirmBooking: 'Confirm & Issue Pass',
+        cancel: 'Cancel',
+        bookingSuccess: 'Exam booked and Digital Pass issued!',
+        intlTitle: 'International & Standardized Exams',
+        intlSub: 'O Level · AS · A Level · AP · SAT · TOEFL',
+        intlRegistered: 'Registered',
+        intlPendingFee: 'Pending Fee',
+        intlDocsMissing: 'Docs Missing',
+        intlCompleted: 'Completed',
+        intlNotReg: 'Not Registered',
+        intlCenter: 'Room / Center',
+        intlDeadline: 'Deadline',
+        intlResult: 'Score',
+        intlFee: 'Fee / Docs',
+        disciplineTitle: 'Discipline & Conduct Records',
+        disciplineSub: 'Detention windows automatically sync with the scheduler to prevent make-up exam conflicts.',
+        noDiscipline: 'No discipline incidents or detentions recorded.',
+        served: 'Served',
+        upcoming: 'Upcoming',
+        pending: 'Pending',
+        blocksExam: 'Blocks Scheduling',
+        noShowHistory: 'Make-up Exam No-Show Log',
+        requestsTitle: 'Complaints, Suggestions & Course Drop',
+        reqTabComplaint: 'Complaint',
+        reqTabSuggestion: 'Suggestion',
+        reqTabDrop: 'Course Drop Request',
+        categoryLabel: 'Category',
+        catExams: 'Exams',
+        catAcademic: 'Academic',
+        catConduct: 'Conduct',
+        catFacilities: 'Facilities',
+        subjectField: 'Subject / Title',
+        detailsField: 'Details',
+        confidentialLabel: 'Confidential (hidden in kiosk mode)',
+        dropSelectSubject: 'Select subject to drop',
+        dropReason: 'Reason for drop request',
+        dropWarningTitle: 'College Requirements Impact Check',
+        dropWarningCore: 'Important: This is a core subject for university admissions or international qualification pathways (Grades 10–12). Dropping it requires College Requirements review and parent consent.',
+        dropWarningLow: 'Note: Subject drop is subject to minimum credit hours and Academic Supervisor approval.',
+        parentConsentCheck: 'I confirm my parent/guardian has been informed and written consent will be provided if required.',
+        submitTicket: 'Submit Request',
+        ticketSubmitted: 'Submitted successfully. Ticket ID:',
+        ticketHistory: 'My Submitted Tickets & Requests',
+        noTickets: 'No requests submitted yet.',
+        statusNew: 'New',
+        statusReview: 'Under Review',
+        statusApproved: 'Approved / Resolved',
+        statusRejected: 'Rejected',
+        officerReply: 'Officer Reply:',
+        slaLabel: 'Target SLA: 48 hours',
+        adminTabs: {
+          analytics: 'Data Wise Analytics',
+          queue: 'Bookings & Tickets Queue',
+          import: 'CSV Import / Export',
+          rooms: 'Rooms & Invigilators'
+        },
+        adminKpiStudents: 'Total Students',
+        adminKpiMissed: 'Active Missed Exams',
+        adminKpiNoShow: 'Make-up No-Show Rate',
+        adminKpiHighRisk: 'High Risk (3+ Missed)',
+        chartBySubject: 'Missed Exams by Subject',
+        chartByGrade: 'Missed Exams by Grade (7–12)',
+        chartSlots: 'Booked Make-up Slot Types',
+        chartReasons: 'Requests & Complaints Breakdown',
+        queueBookings: 'Make-up Exam Bookings (Attendance / No-Show)',
+        markAttended: 'Attended',
+        markNoShow: 'No-Show',
+        noBookingsQueue: 'No active booked exams in queue.',
+        queueTickets: 'Complaints, Suggestions & Drop Requests',
+        updateTicket: 'Update',
+        replyPlaceholder: 'Write officer reply...',
+        importTitle: 'Excel / CSV Data Import (No IT Wait)',
+        importDesc: 'Download a standardized CSV template, edit in Excel, and upload to add students or missed exams instantly.',
+        dlStudentsTpl: 'Students Template (CSV)',
+        dlMissedTpl: 'Missed Exams Template (CSV)',
+        exportAllBtn: 'Export Bookings & Tickets (CSV)',
+        uploadCsvLabel: 'Select CSV file to import',
+        importKindStudents: 'Import Students',
+        importKindMissed: 'Import Missed Exams',
+        importPreview: 'File parsed and ready to import',
+        confirmImport: 'Confirm Import',
+        roomsTitle: 'Room Capacity & Invigilators',
+        roomsDesc: 'Adjust max exam seats per period; changes apply immediately in the Conflict Resolver.',
+        saveCap: 'Capacity updated',
+        invigilatorCol: 'Invigilator',
+        roomCol: 'Room',
+        capCol: 'Max Capacity',
+        usedCol: 'Booked',
+        attendedSuccess: 'Attendance logged and grade updated!',
+        noShowSuccess: 'Marked as No-Show and alert counter updated!',
+        aboutTitle: 'Case Study & Creator Profile'
+      },
+      ar: {
+        stripText: 'دراسة حالة (Portfolio) · نموذج تفاعلي ببيانات تجريبية وهمية بالكامل — تصميم غسان عزام',
+        stripAbout: 'عن المشروع',
+        brandTitle: 'منصة عمليات الامتحانات والشؤون الأكاديمية',
+        brandSub: 'الصفوف 7–12 · الدوام 07:00 – 14:20 · نموذج تفاعلي',
+        aboutBtn: 'عن المشروع',
+        studentMode: 'بوابة الطالب',
+        adminMode: 'لوحة الإدارة و Data Wise',
+        settings: 'الخصوصية',
+        deadlines: 'مواعيد نهائية:',
+        footer: 'نموذج تفاعلي تجريبي (يعمل بالكامل على المتصفح مع حفظ محلي localStorage وبيانات وهمية لأغراض العرض المهني).',
+        kioskLabel: 'خروج تلقائي:',
+        heroEyebrow: 'بوابة الخدمة الذاتية الأكاديمية · نموذج تجريبي',
+        searchTitle: 'الاستعلام عن ملف الطالب',
+        searchDesc: 'أدخل رقم طالب تجريبي لاستعراض العلامات، الامتحانات الفائتة، المواعيد المتاحة دون تعارض، الامتحانات الدولية، السلوك، والطلبات.',
+        searchPlaceholder: 'مثال: 2026071',
+        searchBtn: 'عرض الملف',
+        quickSamples: 'جرّب أحد الملفات التجريبية الجاهزة:',
+        notFound: 'لم يتم العثور على طالب بهذا الرقم. جرّب أحد الأرقام التجريبية أو استورد CSV من لوحة الإدارة.',
+        pinTitle: 'التحقق من هوية الطالب (PIN)',
+        pinDesc: 'تم تفعيل وضع الخصوصية لحماية بيانات الطالب. أدخل رمز PIN المكون من 4 أرقام.',
+        pinHint: 'رمز تجريبي:',
+        pinWrong: 'الرمز غير صحيح. حاول مرة أخرى.',
+        pinSubmit: 'دخول',
+        settingsTitle: 'إعدادات الخصوصية والتشغيل',
+        kioskToggleTitle: 'وضع الكشك مع خروج تلقائي (45 ثانية)',
+        kioskToggleDesc: 'يمسح بيانات الطالب تلقائياً بعد عدم النشاط على أجهزة المدرسة المشتركة.',
+        pinToggleTitle: 'تفعيل رمز PIN عند دخول الطالب',
+        pinToggleDesc: 'يطلب رمزاً من 4 أرقام بعد رقم الطالب لمنع اطلاع زميل على بياناته.',
+        resetDataBtn: 'إعادة ضبط البيانات التجريبية',
+        resetConfirm: 'اضغط مرة أخرى لتأكيد إعادة الضبط',
+        resetDone: 'تمت إعادة ضبط البيانات بنجاح',
+        switchStudent: 'تبديل الطالب',
+        printSlip: 'طباعة بطاقة الحالة',
+        gradeLabel: 'الصف',
+        advisorLabel: 'المشرف الأكاديمي',
+        riskHigh: 'خطر مرتفع (3+ فائتة)',
+        riskWatch: 'متابعة مطلوبة',
+        riskClear: 'مستقر / مكتمل',
+        noShowAlert: 'تغيّب إعادة:',
+        tabs: {
+          overview: 'نظرة عامة',
+          exams: 'الامتحانات والعلامات',
+          scheduler: 'جدول الإعادة الذكي',
+          intl: 'الامتحانات الدولية',
+          discipline: 'السلوك والاحتجاز',
+          requests: 'الطلبات والشكاوى'
+        },
+        kpiAvg: 'المعدل العام',
+        kpiMissed: 'امتحانات فائتة',
+        kpiIncomplete: 'مواد غير مكتملة',
+        kpiDiscipline: 'سجلات السلوك / الاحتجاز',
+        urgentLabel: 'عاجل',
+        criticalLabel: 'حرج',
+        normalLabel: 'عادي',
+        completedLabel: 'منجز',
+        missedLabel: 'فائت',
+        bookedLabel: 'محجوز',
+        priorityAlerts: 'تنبيهات أولوية تحتاج إجراء',
+        noAlerts: 'لا توجد تنبيهات عاجلة حالياً — سجل الطالب مستقر.',
+        subjectMatrix: 'حالة المواد الدراسية (المكتملة وغير المكتملة)',
+        subjectCol: 'المادة',
+        avgCol: 'المعدل',
+        examsProgressCol: 'إنجاز الامتحانات',
+        statusCol: 'الحالة',
+        statusComplete: 'مكتمل',
+        statusIncomplete: 'غير مكتمل',
+        statusCritical: 'حرج',
+        filterAll: 'الكل',
+        allSubjects: 'جميع المواد',
+        bookNow: 'حجز موعد إعادة',
+        viewPass: 'تصريح الامتحان',
+        dueLabel: 'آخر موعد',
+        typeCol: 'النوع',
+        dateCol: 'التاريخ',
+        scoreCol: 'العلامة',
+        actionCol: 'إجراء',
+        passTitle: 'تصريح امتحان إعادة إلكتروني',
+        printPass: 'طباعة التصريح',
+        close: 'إغلاق',
+        passStudent: 'الطالب',
+        passId: 'رقم الطالب',
+        passSubject: 'المادة / الامتحان',
+        passSchedule: 'اليوم والوقت',
+        passRoom: 'القاعة / المراقب',
+        passVerifyNote: 'أبرز هذا التصريح لمعلم الحصة أو مراقب القاعة عند الدخول.',
+        schedulerTitle: 'المحرّك الذكي لجدولة الامتحانات الفائتة',
+        schedulerSub: 'يفحص جدول الطالب (07:00 – 14:20 + بعد المدرسة) ويمنع التعارض مع الحصص والاحتجاز والامتحانات الدولية وسعة القاعة.',
+        selectMissedExam: 'اختر الامتحان الفائت المراد جدولته:',
+        noMissedToBook: 'لا توجد امتحانات فائتة غير محجوزة حالياً!',
+        recommendedSlots: 'أفضل المواعيد المقترحة (بدون تعارض)',
+        freeSlot: 'وقت فراغ',
+        breakSlot: 'وقت استراحة',
+        afterSlot: 'بعد المدرسة',
+        classSlot: 'حصة دراسية',
+        detentionSlot: 'احتجاز/سلوك',
+        bookedSlot: 'امتحان محجوز',
+        conflictLimit: 'الحد اليومي',
+        conflictIntl: 'قرب امتحان دولي',
+        conflictFull: 'القاعة ممتلئة',
+        seatsLeft: 'مقعد متاح',
+        legendTitle: 'دليل الألوان:',
+        bookConfirmTitle: 'تأكيد حجز موعد إعادة امتحان',
+        confirmBooking: 'تأكيد الحجز وإصدار التصريح',
+        cancel: 'إلغاء',
+        bookingSuccess: 'تم حجز الامتحان وإصدار التصريح الإلكتروني!',
+        intlTitle: 'سجل الامتحانات الدولية والمعيارية',
+        intlSub: 'O Level · AS · A Level · AP · SAT · TOEFL',
+        intlRegistered: 'مسجّل',
+        intlPendingFee: 'بانتظار الدفع',
+        intlDocsMissing: 'مستندات ناقصة',
+        intlCompleted: 'منجز',
+        intlNotReg: 'غير مسجّل',
+        intlCenter: 'القاعة / المركز',
+        intlDeadline: 'الموعد النهائي',
+        intlResult: 'النتيجة',
+        intlFee: 'الرسوم / الوثائق',
+        disciplineTitle: 'سجل الانضباط والسلوك',
+        disciplineSub: 'يتم ربط أوقات الاحتجاز تلقائياً بمحرك الجدولة لمنع تعارض الإعادة مع العقوبة السلوكية.',
+        noDiscipline: 'لا توجد مخالفات سلوكية أو احتجاز مسجل على هذا الطالب.',
+        served: 'تم التنفيذ',
+        upcoming: 'قادم',
+        pending: 'معلّق',
+        blocksExam: 'يحجز موعد الجدولة',
+        noShowHistory: 'سجل الغياب عن مواعيد الإعادة (No-Show)',
+        requestsTitle: 'نافذة الطلبات والشكاوى وإسقاط المواد',
+        reqTabComplaint: 'تقديم شكوى',
+        reqTabSuggestion: 'تقديم اقتراح',
+        reqTabDrop: 'طلب إسقاط مادة (Drop)',
+        categoryLabel: 'التصنيف',
+        catExams: 'الامتحانات',
+        catAcademic: 'أكاديمي',
+        catConduct: 'السلوك',
+        catFacilities: 'المرافق',
+        subjectField: 'المادة / العنوان',
+        detailsField: 'التفاصيل',
+        confidentialLabel: 'شكوى سرية (مخفية في وضع الكشك)',
+        dropSelectSubject: 'اختر المادة المراد إسقاطها',
+        dropReason: 'سبب طلب الإسقاط',
+        dropWarningTitle: 'فحص متطلبات القبول الجامعي (College Requirements Check)',
+        dropWarningCore: 'تنبيه هام: هذه المادة أساسية لمتطلبات القبول الجامعي أو الشهادات الدولية للصفوف 10–12. يتطلب إسقاطها مراجعة مكتب الجامعات وموافقة ولي الأمر.',
+        dropWarningLow: 'ملاحظة: يمكن مراجعة إسقاط المادة حسب الحد الأدنى للساعات وموافقة المشرف الأكاديمي.',
+        parentConsentCheck: 'أؤكد إبلاغ ولي الأمر والاستعداد لإرفاق موافقته الخطية عند الطلب.',
+        submitTicket: 'إرسال الطلب',
+        ticketSubmitted: 'تم إرسال الطلب برقم تذكرة:',
+        ticketHistory: 'تذاكري وطلباتي السابقة',
+        noTickets: 'لا توجد تذاكر أو طلبات مسجلة بعد.',
+        statusNew: 'جديد',
+        statusReview: 'قيد المراجعة',
+        statusApproved: 'معتمد / تم الحل',
+        statusRejected: 'مرفوض',
+        officerReply: 'رد الإدارة:',
+        slaLabel: 'الاستجابة المستهدفة: 48 ساعة',
+        adminTabs: {
+          analytics: 'تحليلات Data Wise',
+          queue: 'إدارة الإعادة والطلبات',
+          import: 'استيراد / تصدير CSV',
+          rooms: 'القاعات والمراقبون'
+        },
+        adminKpiStudents: 'إجمالي الطلاب',
+        adminKpiMissed: 'إجمالي الفائت غير المنجز',
+        adminKpiNoShow: 'نسبة الغياب عن الإعادة',
+        adminKpiHighRisk: 'حالات حرجة (3+ فائتة)',
+        chartBySubject: 'الامتحانات الفائتة حسب المادة',
+        chartByGrade: 'الامتحانات الفائتة حسب الصف (7–12)',
+        chartSlots: 'توزيع أوقات الإعادة المحجوزة',
+        chartReasons: 'الطلبات والشكاوى حسب النوع',
+        queueBookings: 'حجوزات إعادة الامتحانات (تسجيل الحضور / No-Show)',
+        markAttended: 'حضر',
+        markNoShow: 'غاب (No-Show)',
+        noBookingsQueue: 'لا توجد حجوزات معلّقة حالياً.',
+        queueTickets: 'إدارة الشكاوى والاقتراحات وطلبات Drop',
+        updateTicket: 'تحديث',
+        replyPlaceholder: 'اكتب رد الإدارة...',
+        importTitle: 'استيراد البيانات عبر Excel / CSV',
+        importDesc: 'حمّل قالب CSV الموحّد، عدّله في Excel، ثم ارفعه لإضافة طلاب أو امتحانات فائتة فوراً.',
+        dlStudentsTpl: 'قالب الطلاب (CSV)',
+        dlMissedTpl: 'قالب الامتحانات الفائتة (CSV)',
+        exportAllBtn: 'تصدير الحجوزات والتذاكر (CSV)',
+        uploadCsvLabel: 'اختر ملف CSV للاستيراد',
+        importKindStudents: 'استيراد طلاب',
+        importKindMissed: 'استيراد امتحانات فائتة',
+        importPreview: 'تمت قراءة الملف وجاهز للاستيراد',
+        confirmImport: 'تأكيد الاستيراد',
+        roomsTitle: 'إدارة سعة القاعات والمراقبين',
+        roomsDesc: 'تحكم في السعة القصوى لكل فترة؛ يُطبق فوراً داخل كاشف التعارض.',
+        saveCap: 'تم تحديث السعة',
+        invigilatorCol: 'المراقب المناوب',
+        roomCol: 'القاعة',
+        capCol: 'السعة القصوى',
+        usedCol: 'المحجوز حالياً',
+        attendedSuccess: 'تم تسجيل حضور الطالب وتحديث العلامة!',
+        noShowSuccess: 'تم تسجيل الغياب (No-Show) وتحديث عداد التنبيهات!',
+        aboutTitle: 'دراسة الحالة ونبذة عن المصمم'
+      }
+    };
+
+    // =========================================================================
+    // SYNTHETIC DEMO DATA
+    // =========================================================================
+    function createInitialData() {
+      const roomCaps = {};
+      const invigilators = [
+        'Duty Officer A', 'Duty Officer B', 'Ms. R. Nassar',
+        'Mr. K. Darwish', 'Ms. H. Salem', 'Mr. F. Mansour'
+      ];
+      PERIODS.forEach((p, idx) => {
+        roomCaps[p.id] = {
+          cap: p.roomCap,
+          room: p.type === 'after' ? 'Exam Hall B' : 'Center Room 204',
+          invigilator: invigilators[idx % invigilators.length]
+        };
+      });
+
+      const students = [
+        {
+          id: '2026071', pin: '1071', nameAr: 'طارق المنصور', nameEn: 'Tariq Al-Mansoor',
+          grade: 10, section: '10-A', advisor: 'Academic Advisor A',
+          subjects: ['Mathematics', 'Physics', 'Chemistry', 'English', 'Business', 'Arabic'],
+          freeSlots: [
+            { day: 'Sun', period: 'P6' }, { day: 'Mon', period: 'P3' },
+            { day: 'Tue', period: 'P7' }, { day: 'Wed', period: 'P5' }, { day: 'Thu', period: 'P6' }
+          ],
+          exams: [
+            { id: 'E101', subject: 'Mathematics', title: 'Periodic Exam 2', type: 'Periodic', date: '2026-12-10', weight: 20, status: 'missed', priority: 'critical', deadline: '2027-01-08', attempts: 1 },
+            { id: 'E102', subject: 'Physics', title: 'Forces & Motion Quiz', type: 'Quiz', date: '2026-12-14', weight: 10, status: 'missed', priority: 'urgent', deadline: '2027-01-11', attempts: 0 },
+            { id: 'E103', subject: 'Chemistry', title: 'Stoichiometry Practical', type: 'Practical', date: '2026-12-16', weight: 15, status: 'missed', priority: 'urgent', deadline: '2027-01-15', attempts: 0 },
+            { id: 'E104', subject: 'English', title: 'Reading Comprehension 2', type: 'Periodic', date: '2026-12-18', weight: 15, status: 'missed', priority: 'normal', deadline: '2027-01-20', attempts: 0 },
+            { id: 'E105', subject: 'Mathematics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-03', weight: 20, status: 'completed', score: 74 },
+            { id: 'E106', subject: 'Physics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-06', weight: 20, status: 'completed', score: 68 },
+            { id: 'E107', subject: 'Chemistry', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-09', weight: 20, status: 'completed', score: 71 },
+            { id: 'E108', subject: 'Business', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-11', weight: 20, status: 'completed', score: 86 },
+            { id: 'E109', subject: 'Business', title: 'Periodic Exam 2', type: 'Periodic', date: '2026-12-12', weight: 20, status: 'completed', score: 82 },
+            { id: 'E110', subject: 'Arabic', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-15', weight: 20, status: 'completed', score: 88 },
+            { id: 'E111', subject: 'Arabic', title: 'Periodic Exam 2', type: 'Periodic', date: '2026-12-15', weight: 20, status: 'completed', score: 90 },
+            { id: 'E112', subject: 'English', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-18', weight: 20, status: 'completed', score: 77 }
+          ],
+          international: [
+            { type: 'O Level', status: 'registered', date: '2027-05-12', center: 'External Center – Hall A', feeDocs: 'Paid · ID Verified', score: '—', deadline: '2027-02-18', blockDay: null },
+            { type: 'AS', status: 'docs_missing', date: '2027-05-20', center: 'School Exam Center', feeDocs: 'Missing Passport Copy', score: '—', deadline: '2027-02-18', blockDay: 'Wed' },
+            { type: 'A Level', status: 'not_registered', date: '—', center: '—', feeDocs: 'Eligible Grade 12', score: '—', deadline: '—', blockDay: null },
+            { type: 'AP', status: 'not_registered', date: '—', center: '—', feeDocs: 'Optional Track', score: '—', deadline: '2027-02-12', blockDay: null },
+            { type: 'SAT', status: 'pending_fee', date: '2027-03-13', center: 'Test Room 1', feeDocs: 'Fee Unpaid', score: '—', deadline: '2027-02-05', blockDay: null },
+            { type: 'TOEFL', status: 'completed', date: '2026-10-18', center: 'Approved Test Center', feeDocs: 'Completed', score: '86 / 120', deadline: '—', blockDay: null }
+          ],
+          discipline: [
+            { id: 'D1', type: 'Lunch Time Detention', date: '2026-12-28', day: 'Mon', period: 'LUN', location: 'Room 108', reason: 'Repeated tardiness to Period 1', status: 'upcoming' },
+            { id: 'D2', type: 'After School Detention', date: '2026-12-29', day: 'Tue', period: 'AFT', location: 'Hall C', reason: 'Missing make-up exam session (No-Show)', status: 'upcoming' },
+            { id: 'D3', type: 'Uniform Warning', date: '2026-12-08', day: 'Tue', period: null, location: 'Student Affairs', reason: 'Incomplete school uniform', status: 'served' }
+          ],
+          noShowLog: [
+            { examTitle: 'Mathematics — Periodic Exam 2', scheduledFor: 'Tue 14:30–15:30', date: '2026-12-22', note: 'Auto-converted to After School Detention' }
+          ]
+        },
+        {
+          id: '2026082', pin: '2082', nameAr: 'سارة الكواري', nameEn: 'Sara Al-Kuwari',
+          grade: 12, section: '12-B', advisor: 'College Advisor B',
+          subjects: ['Calculus', 'Economics', 'Physics', 'English', 'Biology', 'Arabic'],
+          freeSlots: [
+            { day: 'Sun', period: 'P4' }, { day: 'Mon', period: 'P6' },
+            { day: 'Tue', period: 'P3' }, { day: 'Wed', period: 'P7' }, { day: 'Thu', period: 'P4' }
+          ],
+          exams: [
+            { id: 'E201', subject: 'Economics', title: 'Macroeconomics Essay', type: 'Periodic', date: '2026-12-17', weight: 20, status: 'missed', priority: 'urgent', deadline: '2027-01-12', attempts: 0 },
+            { id: 'E202', subject: 'Calculus', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-02', weight: 20, status: 'completed', score: 94 },
+            { id: 'E203', subject: 'Calculus', title: 'Periodic Exam 2', type: 'Periodic', date: '2026-12-08', weight: 20, status: 'completed', score: 91 },
+            { id: 'E204', subject: 'Physics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-05', weight: 20, status: 'completed', score: 89 },
+            { id: 'E205', subject: 'Physics', title: 'Periodic Exam 2', type: 'Periodic', date: '2026-12-11', weight: 20, status: 'completed', score: 92 },
+            { id: 'E206', subject: 'English', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-09', weight: 20, status: 'completed', score: 95 },
+            { id: 'E207', subject: 'Biology', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-12', weight: 20, status: 'completed', score: 90 },
+            { id: 'E208', subject: 'Economics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-14', weight: 20, status: 'completed', score: 87 },
+            { id: 'E209', subject: 'Arabic', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-16', weight: 20, status: 'completed', score: 93 }
+          ],
+          international: [
+            { type: 'O Level', status: 'completed', date: '2025-05-18', center: 'External Center', feeDocs: 'Certified', score: '7 A* / 1 A', deadline: '—', blockDay: null },
+            { type: 'AS', status: 'completed', date: '2026-05-19', center: 'School Exam Center', feeDocs: 'Certified', score: 'AAA', deadline: '—', blockDay: null },
+            { type: 'A Level', status: 'registered', date: '2027-05-14', center: 'Exam Hall A', feeDocs: 'Paid · Confirmed', score: '—', deadline: '2027-02-18', blockDay: 'Thu' },
+            { type: 'AP', status: 'registered', date: '2027-05-06', center: 'Lab 2', feeDocs: 'Paid (Calculus BC)', score: '—', deadline: '2027-02-12', blockDay: null },
+            { type: 'SAT', status: 'completed', date: '2026-11-07', center: 'School Test Center', feeDocs: 'Sent to 3 Universities', score: '1440 / 1600', deadline: '—', blockDay: null },
+            { type: 'TOEFL', status: 'completed', date: '2026-10-03', center: 'Approved Test Center', feeDocs: 'Official Score Ready', score: '108 / 120', deadline: '—', blockDay: null }
+          ],
+          discipline: [],
+          noShowLog: []
+        },
+        {
+          id: '2026093', pin: '3093', nameAr: 'عمر الدوسري', nameEn: 'Omar Al-Dosari',
+          grade: 8, section: '8-C', advisor: 'Academic Advisor C',
+          subjects: ['Mathematics', 'Science', 'English', 'Arabic', 'History', 'IT'],
+          freeSlots: [
+            { day: 'Sun', period: 'P5' }, { day: 'Mon', period: 'P7' },
+            { day: 'Tue', period: 'P4' }, { day: 'Wed', period: 'P2' }, { day: 'Thu', period: 'P5' }
+          ],
+          exams: [
+            { id: 'E301', subject: 'Science', title: 'Cell Structure Quiz', type: 'Quiz', date: '2026-12-13', weight: 10, status: 'missed', priority: 'normal', deadline: '2027-01-16', attempts: 0 },
+            { id: 'E302', subject: 'Arabic', title: 'Grammar Assessment 2', type: 'Periodic', date: '2026-12-19', weight: 15, status: 'missed', priority: 'urgent', deadline: '2027-01-12', attempts: 0 },
+            { id: 'E303', subject: 'Mathematics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-04', weight: 20, status: 'completed', score: 80 },
+            { id: 'E304', subject: 'Science', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-08', weight: 20, status: 'completed', score: 78 },
+            { id: 'E305', subject: 'English', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-11', weight: 20, status: 'completed', score: 84 },
+            { id: 'E306', subject: 'History', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-14', weight: 20, status: 'completed', score: 86 },
+            { id: 'E307', subject: 'IT', title: 'Coding Lab 1', type: 'Practical', date: '2026-12-01', weight: 15, status: 'completed', score: 94 }
+          ],
+          international: INTL_TYPES.map(t => ({ type: t, status: 'not_registered', date: '—', center: '—', feeDocs: 'Starts Grade 10+', score: '—', deadline: '—', blockDay: null })),
+          discipline: [
+            { id: 'D301', type: 'Lunch Time Detention', date: '2026-12-30', day: 'Wed', period: 'LUN', location: 'Room 104', reason: 'Disruptive behavior in Science lab', status: 'upcoming' }
+          ],
+          noShowLog: []
+        },
+        {
+          id: '2026104', pin: '4104', nameAr: 'لينا حداد', nameEn: 'Lina Haddad',
+          grade: 11, section: '11-A', advisor: 'Academic Advisor A',
+          subjects: ['Mathematics', 'Chemistry', 'Biology', 'English', 'French', 'Arabic'],
+          freeSlots: [
+            { day: 'Sun', period: 'P3' }, { day: 'Mon', period: 'P5' },
+            { day: 'Tue', period: 'P6' }, { day: 'Wed', period: 'P4' }, { day: 'Thu', period: 'P3' }
+          ],
+          exams: [
+            { id: 'E401', subject: 'Mathematics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-03', weight: 20, status: 'completed', score: 96 },
+            { id: 'E402', subject: 'Chemistry', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-06', weight: 20, status: 'completed', score: 93 },
+            { id: 'E403', subject: 'Biology', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-10', weight: 20, status: 'completed', score: 95 },
+            { id: 'E404', subject: 'English', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-13', weight: 20, status: 'completed', score: 92 },
+            { id: 'E405', subject: 'French', title: 'Oral Exam 1', type: 'Practical', date: '2026-12-03', weight: 15, status: 'completed', score: 94 },
+            { id: 'E406', subject: 'Arabic', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-17', weight: 20, status: 'completed', score: 91 }
+          ],
+          international: [
+            { type: 'O Level', status: 'completed', date: '2026-05-15', center: 'External Center', feeDocs: 'Certified', score: '8 A*', deadline: '—', blockDay: null },
+            { type: 'AS', status: 'registered', date: '2027-05-18', center: 'Exam Hall A', feeDocs: 'Paid · Verified', score: '—', deadline: '2027-02-18', blockDay: null },
+            { type: 'A Level', status: 'not_registered', date: '—', center: '—', feeDocs: 'Next Academic Year', score: '—', deadline: '—', blockDay: null },
+            { type: 'AP', status: 'registered', date: '2027-05-10', center: 'Lab 1', feeDocs: 'Paid (AP Bio)', score: '—', deadline: '2027-02-12', blockDay: null },
+            { type: 'SAT', status: 'registered', date: '2027-03-13', center: 'Test Room 1', feeDocs: 'Paid · Ticket Ready', score: '—', deadline: '2027-02-05', blockDay: null },
+            { type: 'TOEFL', status: 'not_registered', date: '—', center: '—', feeDocs: 'Recommended Fall 2027', score: '—', deadline: '2027-02-27', blockDay: null }
+          ],
+          discipline: [],
+          noShowLog: []
+        },
+        {
+          id: '2026115', pin: '5115', nameAr: 'يوسف الخالدي', nameEn: 'Yousef Al-Khalidi',
+          grade: 9, section: '9-B', advisor: 'Academic Advisor D',
+          subjects: ['Mathematics', 'Biology', 'Geography', 'Computer Science', 'English', 'Arabic'],
+          freeSlots: [
+            { day: 'Sun', period: 'P7' }, { day: 'Mon', period: 'P4' },
+            { day: 'Tue', period: 'P5' }, { day: 'Wed', period: 'P6' }, { day: 'Thu', period: 'P7' }
+          ],
+          exams: [
+            { id: 'E501', subject: 'Biology', title: 'Genetics Intro Quiz', type: 'Quiz', date: '2026-12-09', weight: 10, status: 'missed', priority: 'critical', deadline: '2027-01-07', attempts: 2 },
+            { id: 'E502', subject: 'Geography', title: 'Map Skills Test', type: 'Periodic', date: '2026-12-11', weight: 15, status: 'missed', priority: 'urgent', deadline: '2027-01-13', attempts: 1 },
+            { id: 'E503', subject: 'Computer Science', title: 'Python Lab Exam', type: 'Practical', date: '2026-12-17', weight: 20, status: 'missed', priority: 'critical', deadline: '2027-01-10', attempts: 0 },
+            { id: 'E504', subject: 'Mathematics', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-05', weight: 20, status: 'completed', score: 66 },
+            { id: 'E505', subject: 'Biology', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-08', weight: 20, status: 'completed', score: 62 },
+            { id: 'E506', subject: 'English', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-12', weight: 20, status: 'completed', score: 75 },
+            { id: 'E507', subject: 'Arabic', title: 'Periodic Exam 1', type: 'Periodic', date: '2026-11-15', weight: 20, status: 'completed', score: 79 }
+          ],
+          international: INTL_TYPES.map(t => ({ type: t, status: 'not_registered', date: '—', center: '—', feeDocs: 'Starts Grade 10+', score: '—', deadline: '—', blockDay: null })),
+          discipline: [
+            { id: 'D501', type: 'After School Detention', date: '2026-12-31', day: 'Thu', period: 'AFT', location: 'Hall C', reason: '2 consecutive No-Shows for make-up exams', status: 'upcoming' },
+            { id: 'D502', type: 'Parent Call Notice', date: '2026-12-20', day: 'Sun', period: null, location: 'Academic Office', reason: '3+ outstanding missed exams', status: 'pending' }
+          ],
+          noShowLog: [
+            { examTitle: 'Biology — Genetics Intro Quiz', scheduledFor: 'Mon 09:15–09:40', date: '2026-12-14', note: 'Did not attend booked slot' },
+            { examTitle: 'Biology — Genetics Intro Quiz', scheduledFor: 'Thu 14:30–15:30', date: '2026-12-17', note: '2nd No-Show · Escalated to Supervisor' }
+          ]
+        }
+      ];
+
+      const bookings = [
+        {
+          passCode: 'AEO-4812',
+          studentId: '2026071',
+          examId: 'E102',
+          subject: 'Physics',
+          examTitle: 'Forces & Motion Quiz',
+          day: 'Sun',
+          period: 'P6',
+          time: '11:10–11:55',
+          slotType: 'free',
+          room: 'Center Room 204',
+          invigilator: 'Mr. F. Mansour',
+          status: 'booked',
+          createdAt: '2026-12-24'
+        }
+      ];
+      students[0].exams.find(e => e.id === 'E102').status = 'booked';
+      students[0].exams.find(e => e.id === 'E102').passCode = 'AEO-4812';
+
+      const tickets = [
+        {
+          id: 'TKT-3104', studentId: '2026082', kind: 'drop', category: 'Academic',
+          title: 'Drop Economics',
+          details: 'Focusing on A Level Physics & Calculus BC workload for university applications.',
+          confidential: false, status: 'review',
+          reply: 'Pending College Requirements Officer & parent signature.', createdAt: '2026-12-21'
+        },
+        {
+          id: 'TKT-3109', studentId: '2026104', kind: 'suggestion', category: 'Exams',
+          title: 'Quiet study corner during break',
+          details: 'Please keep Room 202 open for 15 minutes before make-up exams for revision.',
+          confidential: false, status: 'approved',
+          reply: 'Approved! Starting Sunday, Room 202 will be open for quiet revision.', createdAt: '2026-12-19'
+        },
+        {
+          id: 'TKT-3115', studentId: '2026071', kind: 'complaint', category: 'Exams',
+          title: 'Missed notification for Chemistry practical',
+          details: 'Was absent with medical note and did not know the make-up date.',
+          confidential: true, status: 'new', reply: '', createdAt: '2026-12-23'
+        }
+      ];
+
+      return { students, bookings, tickets, roomCaps };
+    }
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      lang: 'en',
+      theme: localStorage.getItem(THEME_KEY) || 'light',
+      mode: 'student',
+      studentTab: 'overview',
+      adminTab: 'analytics',
+      activeStudentId: null,
+      kioskMode: false,
+      pinEnabled: false,
+      kioskSecondsLeft: 45,
+      pendingPinStudentId: null,
+      examFilter: 'all',
+      examSubjectFilter: 'all',
+      selectedMissedExamId: null,
+      reqSubTab: 'complaint',
+      currentPassCode: null,
+      pendingImport: null,
+      confirmResetArmed: false,
+      data: loadData()
+    };
+
+    let kioskTimer = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = createInitialData();
+      saveData(seed);
+      return seed;
+    }
+    function saveData(d = state.data) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (e) {}
+    }
+
+    function tr() { return T[state.lang]; }
+    function studentName(s) { return state.lang === 'ar' ? s.nameAr : s.nameEn; }
+    function dayLabel(dayId) {
+      const d = DAYS.find(x => x.id === dayId);
+      return d ? (state.lang === 'ar' ? d.ar : d.en) : dayId;
+    }
+    function periodObj(pid) { return PERIODS.find(p => p.id === pid); }
+    function periodLabel(p) { return state.lang === 'ar' ? p.ar : p.en; }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, tone = 'success') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      const c = tone === 'error' ? 'var(--error)' : tone === 'warning' ? 'var(--warning)' : 'var(--success)';
+      el.className = 'toast';
+      el.style.borderColor = c;
+      el.innerHTML = `<span class="dot" style="background:${c};"></span><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function toggleModal(id, show) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.toggle('open', !!show);
+      if (id === 'settingsModal' && show) { state.confirmResetArmed = false; renderSettings(); }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, state.theme);
+      render();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      render();
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      render();
+    }
+
+    // Kiosk auto-logout
+    function startKioskLoop() {
+      if (kioskTimer) clearInterval(kioskTimer);
+      kioskTimer = setInterval(() => {
+        const pill = document.getElementById('kioskPill');
+        if (!state.kioskMode || state.mode !== 'student' || !state.activeStudentId) {
+          pill.classList.add('hidden');
+          return;
+        }
+        pill.classList.remove('hidden');
+        state.kioskSecondsLeft -= 1;
+        document.getElementById('kioskCountdown').textContent = state.kioskSecondsLeft + 's';
+        if (state.kioskSecondsLeft <= 0) {
+          state.activeStudentId = null;
+          state.kioskSecondsLeft = 45;
+          showToast(state.lang === 'ar' ? 'تم إغلاق الملف تلقائياً لحماية الخصوصية' : 'Profile auto-cleared for privacy', 'warning');
+          render();
+        }
+      }, 1000);
+    }
+    function resetKioskTimer() {
+      state.kioskSecondsLeft = 45;
+      const el = document.getElementById('kioskCountdown');
+      if (el) el.textContent = '45s';
+    }
+    ['click', 'keydown', 'mousemove', 'touchstart'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        if (state.kioskMode && state.activeStudentId) resetKioskTimer();
+      }, { passive: true });
+    });
+
+    // Core helpers
+    function getActiveStudent() { return state.data.students.find(s => s.id === state.activeStudentId) || null; }
+
+    function calcStudentStats(s) {
+      const completed = s.exams.filter(e => e.status === 'completed');
+      const missedUnbooked = s.exams.filter(e => e.status === 'missed');
+      const booked = s.exams.filter(e => e.status === 'booked');
+      const outstanding = s.exams.filter(e => e.status === 'missed' || e.status === 'booked');
+      const avg = completed.length ? Math.round(completed.reduce((a, b) => a + Number(b.score || 0), 0) / completed.length) : 0;
+      const incompleteSubjects = [...new Set(outstanding.map(e => e.subject))];
+      const activeDiscipline = s.discipline.filter(d => d.status !== 'served');
+      const risk = outstanding.length >= 3 || s.noShowLog.length >= 2 ? 'high' : (outstanding.length >= 1 || activeDiscipline.length >= 1 ? 'watch' : 'clear');
+      return { completed, missedUnbooked, booked, outstanding, avg, incompleteSubjects, activeDiscipline, risk };
+    }
+
+    function countSeatsBooked(day, periodId) {
+      return state.data.bookings.filter(b => b.status === 'booked' && b.day === day && b.period === periodId).length;
+    }
+
+    function evaluateSlot(student, day, periodId) {
+      const p = periodObj(periodId);
+      const isFree = student.freeSlots.some(f => f.day === day && f.period === periodId);
+      const hasDetention = student.discipline.some(d => d.status !== 'served' && d.day === day && d.period === periodId);
+      const existingOnDay = state.data.bookings.filter(b => b.status === 'booked' && b.studentId === student.id && b.day === day);
+      const exactBooked = existingOnDay.find(b => b.period === periodId);
+      const intlBuffer = student.international.some(ix => ix.blockDay === day && (ix.status === 'registered' || ix.status === 'docs_missing' || ix.status === 'pending_fee'));
+      const capInfo = state.data.roomCaps[periodId] || { cap: 15, room: 'Center Room 204', invigilator: 'Duty Officer' };
+      const seatsLeft = Math.max(0, capInfo.cap - countSeatsBooked(day, periodId));
+
+      if (exactBooked) return { available: false, reason: 'booked', slotKind: 'booked', booking: exactBooked, capInfo, seatsLeft };
+      if (hasDetention) return { available: false, reason: 'detention', slotKind: 'detention', capInfo, seatsLeft };
+      if (p.type === 'class' && !isFree) return { available: false, reason: 'class', slotKind: 'class', capInfo, seatsLeft };
+      if (existingOnDay.length >= 1) return { available: false, reason: 'limit', slotKind: p.type === 'after' ? 'after' : p.type === 'break' ? 'break' : 'free', capInfo, seatsLeft };
+      if (intlBuffer) return { available: false, reason: 'intl', slotKind: p.type === 'after' ? 'after' : p.type === 'break' ? 'break' : 'free', capInfo, seatsLeft };
+      if (seatsLeft <= 0) return { available: false, reason: 'full', slotKind: p.type === 'after' ? 'after' : p.type === 'break' ? 'break' : 'free', capInfo, seatsLeft };
+
+      const slotKind = isFree ? 'free' : (p.type === 'break' ? 'break' : (p.type === 'after' ? 'after' : 'free'));
+      return { available: true, reason: null, slotKind, capInfo, seatsLeft };
+    }
+
+    function getRecommendedSlots(student, limit = 4) {
+      const list = [];
+      const rank = { free: 1, break: 2, after: 3 };
+      DAYS.forEach(d => {
+        PERIODS.forEach(p => {
+          const ev = evaluateSlot(student, d.id, p.id);
+          if (ev.available) list.push({ day: d.id, period: p.id, time: p.time, slotKind: ev.slotKind, capInfo: ev.capInfo, seatsLeft: ev.seatsLeft, rank: rank[ev.slotKind] || 4 });
+        });
+      });
+      list.sort((a, b) => a.rank - b.rank || b.seatsLeft - a.seatsLeft);
+      return list.slice(0, limit);
+    }
+
+    function buildQrSvg(codeStr) {
+      const size = 21, cell = 5, dim = size * cell;
+      let hash = 2166136261;
+      for (let i = 0; i < codeStr.length; i++) {
+        hash ^= codeStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      function isFinder(r, c) {
+        const hit = (rr, cc) => r >= rr && r < rr + 7 && c >= cc && c < cc + 7;
+        const draw = (rr, cc) => {
+          const dr = r - rr, dc = c - cc;
+          return dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+        };
+        if (hit(0, 0)) return draw(0, 0) ? 1 : 0;
+        if (hit(0, size - 7)) return draw(0, size - 7) ? 1 : 0;
+        if (hit(size - 7, 0)) return draw(size - 7, 0) ? 1 : 0;
+        return -1;
+      }
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const f = isFinder(r, c);
+          const fill = f === 1 ? true : f === 0 ? false : (Math.abs(Math.imul(hash ^ (r * 31 + c * 17), 2654435761)) % 10) < 5;
+          if (fill) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#0f172a" />`;
+        }
+      }
+      return `<div class="qr-box"><svg viewBox="0 0 ${dim} ${dim}" width="112" height="112" role="img" aria-label="Exam Pass Verification Matrix">${rects}</svg></div>`;
+    }
+
+    // =========================================================================
+    // CASE STUDY / ABOUT MODAL
+    // =========================================================================
+    function openAboutModal() {
+      const isAr = state.lang === 'ar';
+      document.getElementById('aboutModalTitle').textContent = tr().aboutTitle;
+      document.getElementById('aboutModalBody').innerHTML = isAr ? `
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">المشكلة التشغيلية (The Problem)</div>
+          <p class="muted" style="margin:0;">في المدارس الدولية (الصفوف 7–12)، غالباً لا يعرف الطلاب ما لديهم من امتحانات فائتة أو علاماتها إلا بمراجعة المسؤول الأكاديمي يدوياً، كما تتعارض مواعيد الإعادة مع الحصص أو الاحتجاز السلوكي (Detention) أو الامتحانات الدولية.</p>
+        </div>
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">الحل المقترح (The Solution)</div>
+          <p class="muted" style="margin:0;">بوابة موحدة ثنائية اللغة تجمع: الاستعلام برقم الطالب، كاشف تعارض ذكي (07:00–14:20 + بعد المدرسة)، تصاريح QR إلكترونية، تتبّع الامتحانات الدولية (O/AS/A Level, AP, SAT, TOEFL)، فحص أثر إسقاط المواد على متطلبات الجامعات، ولوحة تحليلات بأسلوب HarvardX Data Wise.</p>
+        </div>
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">عن المصمم — غسان عزام (Ghassan Azzam)</div>
+          <p class="muted" style="margin:0;">متخصص في الإدارة الأكاديمية وعمليات الامتحانات وشؤون الطلاب بخبرة تتجاوز 13 عاماً، وإدارة أكثر من 1,000 جلسة امتحان سنوياً ودعم 150+ طالباً في متطلبات القبول الجامعي، وحاصل على شهادة HarvardX Data Wise (2026) وبكالوريوس إدارة الأعمال بمرتبة الشرف الأولى.</p>
+          <p class="muted text-xs" style="margin:8px 0 0;">* جميع البيانات في هذا النموذج وهمية 100% لأغراض العرض المهني فقط ولا تمثل أي سجلات طلاب حقيقية.</p>
+        </div>
+        <div class="row" style="justify-content:space-between;padding-top:6px;">
+          <a href="https://linkedin.com/in/ghassan-azzam-366b38b7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">تواصل عبر LinkedIn ↗</a>
+          <button onclick="toggleModal('aboutModal', false)" class="btn">${tr().close}</button>
+        </div>
+      ` : `
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">The Operational Problem</div>
+          <p class="muted" style="margin:0;">In international K–12 schools (Grades 7–12), students often have no self-service visibility into missed assessments or scores without visiting the Academic Supervisor. Manual scheduling also risks clashes with classes, detention windows, room capacity, and international exam prep.</p>
+        </div>
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">The Solution</div>
+          <p class="muted" style="margin:0;">A bilingual (EN/AR) operations prototype uniting student self-service lookup, a 5-rule conflict-free scheduler (07:00–14:20 + after school), printable QR exam passes, O/AS/A Level · AP · SAT · TOEFL tracking, conduct sync, Course Drop college-requirement checks, CSV import/export, and a Data Wise analytics view.</p>
+        </div>
+        <div class="inset">
+          <div class="fw-bold" style="margin-bottom:4px;">About the Creator — Ghassan Azzam</div>
+          <p class="muted" style="margin:0;">Academic administration &amp; institutional operations professional with 13+ years of K–12 experience in Doha, Qatar. Coordinates 1,000+ examination sessions annually, supports 150+ students with university requirements, and holds a HarvardX Data Wise certificate (2026) and B.Sc. in Business Administration (Summa Cum Laude, 1st in class).</p>
+          <p class="muted text-xs" style="margin:8px 0 0;">* Disclaimer: All student names, IDs, grades, and records shown in this prototype are 100% synthetic demo data created solely for portfolio demonstration.</p>
+        </div>
+        <div class="row" style="justify-content:space-between;padding-top:6px;">
+          <a href="https://linkedin.com/in/ghassan-azzam-366b38b7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on LinkedIn ↗</a>
+          <button onclick="toggleModal('aboutModal', false)" class="btn">${tr().close}</button>
+        </div>
+      `;
+      toggleModal('aboutModal', true);
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      const t = tr();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', state.theme);
+
+      document.getElementById('stripText').textContent = t.stripText;
+      document.getElementById('stripAboutBtn').textContent = t.stripAbout;
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('brandSub').textContent = t.brandSub;
+      document.getElementById('aboutBtn').textContent = t.aboutBtn;
+      document.getElementById('settingsBtn').textContent = t.settings;
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('langBtn').textContent = state.lang === 'en' ? 'العربية' : 'EN';
+      document.getElementById('kioskLabel').textContent = t.kioskLabel;
+      document.getElementById('footerText').textContent = t.footer;
+
+      const sBtn = document.getElementById('modeStudentBtn');
+      const aBtn = document.getElementById('modeAdminBtn');
+      sBtn.textContent = t.studentMode;
+      aBtn.textContent = t.adminMode;
+      sBtn.classList.toggle('active', state.mode === 'student');
+      aBtn.classList.toggle('active', state.mode === 'admin');
+
+      document.getElementById('deadlinesTitle').textContent = t.deadlines;
+      document.getElementById('deadlinesList').innerHTML = DEADLINES.map(d => `
+        <span class="deadline-chip">
+          <span class="dot" style="background:${d.urgent ? 'var(--error)' : 'var(--accent)'};"></span>
+          <span>${escapeHtml(state.lang === 'ar' ? d.labelAr : d.labelEn)}</span>
+          <span class="mono muted">${d.date}</span>
+        </span>
+      `).join('');
+
+      const sView = document.getElementById('studentView');
+      const aView = document.getElementById('adminView');
+      if (state.mode === 'student') {
+        sView.classList.remove('hidden');
+        aView.classList.add('hidden');
+        renderStudentView();
+      } else {
+        aView.classList.remove('hidden');
+        sView.classList.add('hidden');
+        renderAdminView();
+      }
+    }
+
+    // =========================================================================
+    // STUDENT VIEW
+    // =========================================================================
+    function lookupStudent(idOverride) {
+      const input = document.getElementById('studentIdInput');
+      const id = (idOverride || (input ? input.value : '')).trim();
+      if (!id) return;
+      const found = state.data.students.find(s => s.id === id);
+      if (!found) { showToast(tr().notFound, 'error'); return; }
+      if (state.pinEnabled) {
+        state.pendingPinStudentId = found.id;
+        const t = tr();
+        document.getElementById('pinModalTitle').textContent = t.pinTitle;
+        document.getElementById('pinModalDesc').textContent = t.pinDesc;
+        document.getElementById('pinHint').textContent = `${t.pinHint} ${found.pin}`;
+        document.getElementById('pinSubmitBtn').textContent = t.pinSubmit;
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinError').classList.add('hidden');
+        toggleModal('pinModal', true);
+        setTimeout(() => document.getElementById('pinInput').focus(), 80);
+        return;
+      }
+      openStudent(found.id);
+    }
+
+    function verifyPin() {
+      const s = state.data.students.find(x => x.id === state.pendingPinStudentId);
+      if (!s) return;
+      if (document.getElementById('pinInput').value.trim() === s.pin) {
+        toggleModal('pinModal', false);
+        openStudent(s.id);
+      } else {
+        const err = document.getElementById('pinError');
+        err.textContent = tr().pinWrong;
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openStudent(id) {
+      state.activeStudentId = id;
+      state.studentTab = 'overview';
+      state.examFilter = 'all';
+      state.examSubjectFilter = 'all';
+      const s = getActiveStudent();
+      const firstMissed = s ? s.exams.find(e => e.status === 'missed') : null;
+      state.selectedMissedExamId = firstMissed ? firstMissed.id : null;
+      resetKioskTimer();
+      render();
+    }
+
+    function renderStudentView() {
+      const container = document.getElementById('studentView');
+      const t = tr();
+      const s = getActiveStudent();
+
+      if (!s) {
+        container.innerHTML = `
+          <div class="card lookup-box">
+            <span class="hero-eyebrow">${t.heroEyebrow}</span>
+            <h2 class="lookup-title">${t.searchTitle}</h2>
+            <p class="lookup-desc">${t.searchDesc}</p>
+            <form class="lookup-form" onsubmit="event.preventDefault(); lookupStudent();">
+              <input id="studentIdInput" type="text" inputmode="numeric" class="input input-lg" placeholder="${t.searchPlaceholder}" />
+              <button type="submit" class="btn btn-primary btn-lg">${t.searchBtn}</button>
+            </form>
+            <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border-soft);">
+              <p class="text-xs fw-bold muted" style="margin:0 0 10px;">${t.quickSamples}</p>
+              <div class="grid-2">
+                ${state.data.students.map(st => {
+                  const stats = calcStudentStats(st);
+                  const bc = stats.risk === 'high' ? 'badge-error' : stats.risk === 'watch' ? 'badge-warning' : 'badge-success';
+                  return `
+                    <button class="demo-btn" onclick="lookupStudent('${st.id}')">
+                      <div style="min-width:0;">
+                        <div class="fw-bold text-sm">${escapeHtml(studentName(st))}</div>
+                        <div class="text-xs muted mono">${st.id} · ${t.gradeLabel} ${st.section}</div>
+                      </div>
+                      <span class="badge ${bc}">${stats.outstanding.length} ${t.missedLabel}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="row-between text-xs muted" style="margin-top:16px;">
+              <span>PIN: ${state.pinEnabled ? 'ON' : 'OFF'} · Kiosk: ${state.kioskMode ? '45s' : 'OFF'}</span>
+              <div class="row">
+                <button onclick="setMode('admin')" class="btn" style="padding:4px 9px;">${t.adminMode}</button>
+                <button onclick="toggleModal('settingsModal', true)" class="btn" style="padding:4px 9px;">${t.settings}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const stats = calcStudentStats(s);
+      const riskBadge = stats.risk === 'high'
+        ? `<span class="badge badge-error">${t.riskHigh}</span>`
+        : stats.risk === 'watch'
+          ? `<span class="badge badge-warning">${t.riskWatch}</span>`
+          : `<span class="badge badge-success">${t.riskClear}</span>`;
+
+      const tabsHtml = Object.entries(t.tabs).map(([key, label]) => {
+        const count = key === 'exams' ? stats.outstanding.length
+          : key === 'discipline' ? stats.activeDiscipline.length
+          : key === 'requests' ? state.data.tickets.filter(tk => tk.studentId === s.id).length : 0;
+        return `
+          <button onclick="state.studentTab='${key}'; renderStudentView();" class="tab-btn ${state.studentTab === key ? 'active' : ''}">
+            <span>${label}</span>
+            ${count > 0 ? `<span class="tab-count">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      let bodyHtml = '';
+      if (state.studentTab === 'overview') bodyHtml = renderOverviewTab(s, stats);
+      else if (state.studentTab === 'exams') bodyHtml = renderExamsTab(s);
+      else if (state.studentTab === 'scheduler') bodyHtml = renderSchedulerTab(s);
+      else if (state.studentTab === 'intl') bodyHtml = renderIntlTab(s);
+      else if (state.studentTab === 'discipline') bodyHtml = renderDisciplineTab(s);
+      else if (state.studentTab === 'requests') bodyHtml = renderRequestsTab(s);
+
+      container.innerHTML = `
+        <div class="card card-pad">
+          <div class="row-between">
+            <div class="row" style="gap:12px;">
+              <div class="avatar">${escapeHtml(s.section)}</div>
+              <div>
+                <div class="row" style="gap:8px;">
+                  <h2 style="margin:0;font-size:17px;font-weight:800;">${escapeHtml(studentName(s))}</h2>
+                  ${riskBadge}
+                  ${s.noShowLog.length ? `<span class="badge badge-error">${t.noShowAlert} ${s.noShowLog.length}</span>` : ''}
+                </div>
+                <div class="text-xs muted mono" style="margin-top:2px;">${t.passId}: ${s.id} · ${t.gradeLabel} ${s.grade} (${s.section}) · ${t.advisorLabel}: ${escapeHtml(s.advisor)}</div>
+              </div>
+            </div>
+            <div class="row">
+              <button onclick="printStudentSlip('${s.id}')" class="btn">${t.printSlip}</button>
+              <button onclick="state.activeStudentId=null; render();" class="btn btn-secondary">${t.switchStudent}</button>
+            </div>
+          </div>
+        </div>
+        <div class="tab-strip">${tabsHtml}</div>
+        <div class="fade-in">${bodyHtml}</div>
+      `;
+    }
+
+    function renderOverviewTab(s, stats) {
+      const t = tr();
+      const alerts = [];
+      if (stats.outstanding.length >= 3) {
+        alerts.push({ color: 'var(--error)', text: state.lang === 'ar'
+          ? `تنبيه إداري: لدى الطالب ${stats.outstanding.length} امتحانات غير منجزة — يُوصى بالتدخل الفوري مع المشرف الأكاديمي.`
+          : `Supervisor Flag: ${stats.outstanding.length} outstanding missed exams — immediate Academic Supervisor follow-up recommended.` });
+      }
+      stats.missedUnbooked.filter(e => e.priority === 'critical').forEach(e => {
+        alerts.push({ color: 'var(--error)', text: state.lang === 'ar'
+          ? `امتحان حرج غير محجوز: ${e.subject} (${e.title}) — آخر موعد: ${e.deadline}`
+          : `Critical unbooked exam: ${e.subject} (${e.title}) — deadline: ${e.deadline}` });
+      });
+      if (s.noShowLog.length >= 2) {
+        alerts.push({ color: 'var(--error)', text: state.lang === 'ar'
+          ? `تم تسجيل ${s.noShowLog.length} غيابات عن مواعيد الإعادة (No-Show) وتم تصعيد الحالة لقسم السلوك.`
+          : `${s.noShowLog.length} make-up No-Shows logged — escalated to Conduct Office.` });
+      }
+      s.international.filter(ix => ix.status === 'docs_missing' || ix.status === 'pending_fee').forEach(ix => {
+        alerts.push({ color: 'var(--warning)', text: `${ix.type}: ${ix.feeDocs} (${t.intlDeadline}: ${ix.deadline})` });
+      });
+      stats.activeDiscipline.forEach(d => {
+        alerts.push({ color: 'var(--warning)', text: `${d.type} — ${dayLabel(d.day)} ${d.date} (${d.location})` });
+      });
+
+      const subjectRows = s.subjects.map(subj => {
+        const all = s.exams.filter(e => e.subject === subj);
+        const done = all.filter(e => e.status === 'completed');
+        const miss = all.filter(e => e.status === 'missed' || e.status === 'booked');
+        const avg = done.length ? Math.round(done.reduce((a, b) => a + Number(b.score || 0), 0) / done.length) : null;
+        const pct = all.length ? Math.round((done.length / all.length) * 100) : 100;
+        const hasCrit = miss.some(m => m.priority === 'critical');
+        const bc = miss.length === 0 ? 'badge-success' : hasCrit ? 'badge-error' : 'badge-warning';
+        const lbl = miss.length === 0 ? t.statusComplete : hasCrit ? `${t.statusCritical} (${miss.length})` : `${t.statusIncomplete} (${miss.length})`;
+        return `
+          <tr>
+            <td class="fw-semi">${escapeHtml(subj)}</td>
+            <td class="mono">${avg !== null ? avg + '%' : '—'}</td>
+            <td>
+              <div class="row" style="flex-wrap:nowrap;">
+                <div class="progress"><div class="progress-bar" style="width:${pct}%;background:${miss.length === 0 ? 'var(--success)' : hasCrit ? 'var(--error)' : 'var(--warning)'};"></div></div>
+                <span class="text-xs mono muted">${done.length}/${all.length}</span>
+              </div>
+            </td>
+            <td><span class="badge ${bc}">${lbl}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">${t.kpiAvg}</div>
+              <div class="kpi-val" style="color:var(--accent-fg);">${stats.avg}%</div>
+              <div class="kpi-sub">${stats.completed.length} ${t.completedLabel}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">${t.kpiMissed}</div>
+              <div class="kpi-val" style="color:${stats.outstanding.length ? 'var(--error)' : 'var(--success)'};">${stats.outstanding.length}</div>
+              <div class="kpi-sub">${stats.booked.length} ${t.bookedLabel} · ${stats.missedUnbooked.length} ${state.lang === 'ar' ? 'غير محجوز' : 'unbooked'}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">${t.kpiIncomplete}</div>
+              <div class="kpi-val" style="color:${stats.incompleteSubjects.length ? 'var(--warning)' : 'var(--success)'};">${stats.incompleteSubjects.length}</div>
+              <div class="kpi-sub">${stats.incompleteSubjects.length ? escapeHtml(stats.incompleteSubjects.join(', ')) : t.statusComplete}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">${t.kpiDiscipline}</div>
+              <div class="kpi-val" style="color:${stats.activeDiscipline.length ? 'var(--warning)' : 'var(--success)'};">${stats.activeDiscipline.length}</div>
+              <div class="kpi-sub">${t.noShowAlert} ${s.noShowLog.length}</div>
+            </div>
+          </div>
+
+          <div class="card card-pad stack-sm">
+            <div class="row-between">
+              <h3 class="card-title">${t.priorityAlerts}</h3>
+              ${stats.missedUnbooked.length ? `<button onclick="state.studentTab='scheduler'; renderStudentView();" class="btn btn-primary">${t.bookNow}</button>` : ''}
+            </div>
+            ${alerts.length ? alerts.map(a => `
+              <div class="inset row" style="align-items:flex-start;flex-wrap:nowrap;">
+                <span class="dot" style="background:${a.color};margin-top:6px;"></span>
+                <span class="text-xs">${escapeHtml(a.text)}</span>
+              </div>
+            `).join('') : `<p class="text-xs muted" style="margin:0;">${t.noAlerts}</p>`}
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">${t.subjectMatrix}</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>${t.subjectCol}</th><th>${t.avgCol}</th><th>${t.examsProgressCol}</th><th>${t.statusCol}</th></tr></thead>
+                <tbody>${subjectRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamsTab(s) {
+      const t = tr();
+      let list = [...s.exams];
+      if (state.examFilter !== 'all') list = list.filter(e => e.status === state.examFilter);
+      if (state.examSubjectFilter !== 'all') list = list.filter(e => e.subject === state.examSubjectFilter);
+      const rank = { missed: 1, booked: 2, completed: 3 };
+      list.sort((a, b) => (rank[a.status] || 9) - (rank[b.status] || 9));
+
+      const statusPill = (e) => {
+        if (e.status === 'completed') return `<span class="badge badge-success">${t.completedLabel}</span>`;
+        if (e.status === 'booked') return `<span class="badge badge-info">${t.bookedLabel}</span>`;
+        const bc = e.priority === 'critical' ? 'badge-error' : e.priority === 'urgent' ? 'badge-warning' : 'badge-muted';
+        const pt = e.priority === 'critical' ? t.criticalLabel : e.priority === 'urgent' ? t.urgentLabel : t.normalLabel;
+        return `<span class="badge ${bc}">${t.missedLabel} · ${pt}</span>`;
+      };
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div class="row">
+              ${['all', 'missed', 'booked', 'completed'].map(f => {
+                const lbl = f === 'all' ? t.filterAll : f === 'missed' ? t.missedLabel : f === 'booked' ? t.bookedLabel : t.completedLabel;
+                return `<button onclick="state.examFilter='${f}'; renderStudentView();" class="btn ${state.examFilter === f ? 'btn-primary' : ''}">${lbl}</button>`;
+              }).join('')}
+            </div>
+            <select class="select" style="width:auto;min-width:160px;" onchange="state.examSubjectFilter=this.value; renderStudentView();">
+              <option value="all">${t.allSubjects}</option>
+              ${s.subjects.map(sub => `<option value="${escapeHtml(sub)}" ${state.examSubjectFilter === sub ? 'selected' : ''}>${escapeHtml(sub)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t.subjectCol}</th><th>${t.typeCol}</th><th>${t.dateCol}</th><th>${t.statusCol}</th><th>${t.scoreCol}</th><th>${t.actionCol}</th></tr></thead>
+              <tbody>
+                ${list.map(e => `
+                  <tr>
+                    <td><div class="fw-semi">${escapeHtml(e.subject)}</div><div class="text-xs muted">${escapeHtml(e.title)}</div></td>
+                    <td class="text-xs">${escapeHtml(e.type || 'Periodic')}</td>
+                    <td class="text-xs mono"><div>${e.date}</div>${e.deadline && e.status !== 'completed' ? `<div class="muted">${t.dueLabel}: ${e.deadline}</div>` : ''}</td>
+                    <td>${statusPill(e)}</td>
+                    <td class="mono fw-bold">${e.status === 'completed' ? e.score + '%' : '—'}</td>
+                    <td>
+                      ${e.status === 'missed'
+                        ? `<button onclick="state.selectedMissedExamId='${e.id}'; state.studentTab='scheduler'; renderStudentView();" class="btn btn-primary">${t.bookNow}</button>`
+                        : e.status === 'booked' && e.passCode
+                          ? `<button onclick="openPassModal('${e.passCode}')" class="btn">${t.viewPass}</button>`
+                          : '<span class="muted">—</span>'}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSchedulerTab(s) {
+      const t = tr();
+      const unbooked = s.exams.filter(e => e.status === 'missed');
+      if (!state.selectedMissedExamId || !unbooked.some(e => e.id === state.selectedMissedExamId)) {
+        state.selectedMissedExamId = unbooked.length ? unbooked[0].id : null;
+      }
+      const recs = getRecommendedSlots(s, 4);
+
+      const gridRows = PERIODS.map(p => {
+        const cells = DAYS.map(d => {
+          const ev = evaluateSlot(s, d.id, p.id);
+          if (ev.available) {
+            const label = ev.slotKind === 'free' ? t.freeSlot : ev.slotKind === 'break' ? t.breakSlot : t.afterSlot;
+            return `<td style="min-width:118px;"><button class="tt-slot tt-free" ${unbooked.length ? `onclick="openBookConfirm('${d.id}','${p.id}')"` : 'disabled'}><div class="fw-bold" style="color:var(--success);">${label}</div><div class="mono muted">${ev.seatsLeft}/${ev.capInfo.cap} ${t.seatsLeft}</div></button></td>`;
+          }
+          if (ev.reason === 'booked') {
+            return `<td style="min-width:118px;"><button class="tt-slot tt-booked" onclick="openPassModal('${ev.booking.passCode}')"><div class="fw-bold" style="color:var(--info);">${t.bookedSlot}</div><div class="muted">${escapeHtml(ev.booking.subject)}</div></button></td>`;
+          }
+          if (ev.reason === 'detention') {
+            return `<td style="min-width:118px;"><div class="tt-slot tt-detention"><div class="fw-bold" style="color:var(--error);">${t.detentionSlot}</div><div class="muted">${t.blocksExam}</div></div></td>`;
+          }
+          const blockTxt = ev.reason === 'limit' ? t.conflictLimit : ev.reason === 'intl' ? t.conflictIntl : ev.reason === 'full' ? t.conflictFull : t.classSlot;
+          return `<td style="min-width:118px;"><div class="tt-slot tt-blocked">${blockTxt}</div></td>`;
+        }).join('');
+        return `<tr><th style="background:var(--surface);white-space:nowrap;text-align:start;"><div>${periodLabel(p)}</div><div class="mono text-xs muted">${p.time}</div></th>${cells}</tr>`;
+      }).join('');
+
+      return `
+        <div class="stack">
+          <div class="card card-pad stack-sm">
+            <div><h3 class="card-title">${t.schedulerTitle}</h3><p class="card-sub">${t.schedulerSub}</p></div>
+            ${unbooked.length ? `
+              <div class="row" style="flex-wrap:nowrap;">
+                <label class="text-xs fw-bold" style="flex-shrink:0;">${t.selectMissedExam}</label>
+                <select class="select" onchange="state.selectedMissedExamId=this.value;">
+                  ${unbooked.map(e => `<option value="${e.id}" ${state.selectedMissedExamId === e.id ? 'selected' : ''}>${escapeHtml(e.subject)} — ${escapeHtml(e.title)} (${t.dueLabel}: ${e.deadline})</option>`).join('')}
+                </select>
+              </div>
+              ${recs.length ? `
+                <div class="text-xs fw-bold muted" style="margin-top:4px;">${t.recommendedSlots}</div>
+                <div class="grid-4">
+                  ${recs.map(r => {
+                    const kindTxt = r.slotKind === 'free' ? t.freeSlot : r.slotKind === 'break' ? t.breakSlot : t.afterSlot;
+                    return `<button class="slot-rec" onclick="openBookConfirm('${r.day}','${r.period}')"><div class="row-between"><strong class="text-xs">${dayLabel(r.day)} · <span class="mono">${r.time}</span></strong><span class="dot" style="background:var(--success);"></span></div><div class="text-xs muted" style="margin-top:3px;">${periodLabel(periodObj(r.period))} (${kindTxt})</div><div class="text-xs mono fw-semi" style="color:var(--success);margin-top:3px;">${r.seatsLeft} ${t.seatsLeft}</div></button>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            ` : `<span class="badge badge-success" style="align-self:flex-start;">${t.noMissedToBook}</span>`}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="row text-xs">
+                <strong>${t.legendTitle}</strong>
+                <span class="row" style="gap:4px;"><span class="dot" style="background:var(--success);"></span>${t.freeSlot} / ${t.breakSlot} / ${t.afterSlot}</span>
+                <span class="row" style="gap:4px;"><span class="dot" style="background:var(--info);"></span>${t.bookedSlot}</span>
+                <span class="row" style="gap:4px;"><span class="dot" style="background:var(--error);"></span>${t.detentionSlot}</span>
+                <span class="row" style="gap:4px;"><span class="dot" style="background:var(--muted);"></span>${t.classSlot} / ${t.conflictLimit} / ${t.conflictIntl}</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="tt-table">
+                <thead><tr><th>${t.passSchedule}</th>${DAYS.map(d => `<th>${state.lang === 'ar' ? d.ar : d.en}</th>`).join('')}</tr></thead>
+                <tbody>${gridRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBookConfirm(day, periodId) {
+      const s = getActiveStudent();
+      const exam = s.exams.find(e => e.id === state.selectedMissedExamId);
+      if (!exam) return;
+      const p = periodObj(periodId);
+      const ev = evaluateSlot(s, day, periodId);
+      const t = tr();
+      document.getElementById('bookModalTitle').textContent = t.bookConfirmTitle;
+      document.getElementById('bookModalBody').innerHTML = `
+        <div class="inset">
+          <div class="kv"><span class="k">${t.passStudent}</span><span class="v">${escapeHtml(studentName(s))} (${s.id})</span></div>
+          <div class="kv"><span class="k">${t.passSubject}</span><span class="v">${escapeHtml(exam.subject)} — ${escapeHtml(exam.title)}</span></div>
+          <div class="kv"><span class="k">${t.passSchedule}</span><span class="v mono">${dayLabel(day)} · ${p.time} (${periodLabel(p)})</span></div>
+          <div class="kv"><span class="k">${t.passRoom}</span><span class="v">${escapeHtml(ev.capInfo.room)} · ${escapeHtml(ev.capInfo.invigilator)}</span></div>
+          <div class="kv"><span class="k">${t.seatsLeft}</span><span class="v mono" style="color:var(--success);">${ev.seatsLeft} / ${ev.capInfo.cap}</span></div>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button onclick="toggleModal('bookModal', false)" class="btn">${t.cancel}</button>
+          <button onclick="confirmBooking('${s.id}','${exam.id}','${day}','${periodId}')" class="btn btn-primary">${t.confirmBooking}</button>
+        </div>
+      `;
+      toggleModal('bookModal', true);
+    }
+
+    function confirmBooking(studentId, examId, day, periodId) {
+      const s = state.data.students.find(x => x.id === studentId);
+      const exam = s.exams.find(e => e.id === examId);
+      const p = periodObj(periodId);
+      const ev = evaluateSlot(s, day, periodId);
+      const passCode = 'AEO-' + Math.floor(1000 + Math.random() * 9000);
+      exam.status = 'booked';
+      exam.passCode = passCode;
+      exam.attempts = (exam.attempts || 0) + 1;
+      state.data.bookings.push({
+        passCode, studentId: s.id, examId: exam.id, subject: exam.subject, examTitle: exam.title,
+        day, period: periodId, time: p.time, slotType: ev.slotKind,
+        room: ev.capInfo.room, invigilator: ev.capInfo.invigilator,
+        status: 'booked', createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveData();
+      toggleModal('bookModal', false);
+      showToast(tr().bookingSuccess, 'success');
+      renderStudentView();
+      openPassModal(passCode);
+    }
+
+    function openPassModal(passCode) {
+      const b = state.data.bookings.find(x => x.passCode === passCode);
+      if (!b) return;
+      const s = state.data.students.find(x => x.id === b.studentId);
+      state.currentPassCode = passCode;
+      const t = tr();
+      document.getElementById('passModalTitle').textContent = t.passTitle;
+      document.getElementById('printPassBtn').textContent = t.printPass;
+      document.getElementById('closePassBtn').textContent = t.close;
+      document.getElementById('passModalBody').innerHTML = `
+        <div class="inset stack-sm" style="text-align:center;">
+          ${buildQrSvg(passCode)}
+          <div class="mono fw-bold" style="font-size:16px;letter-spacing:0.08em;">${passCode}</div>
+          <div style="border-top:1px solid var(--border-soft);padding-top:10px;text-align:start;">
+            <div class="kv"><span class="k">${t.passStudent}</span><span class="v">${escapeHtml(studentName(s))}</span></div>
+            <div class="kv"><span class="k">${t.passId}</span><span class="v mono">${s.id} (${s.section})</span></div>
+            <div class="kv"><span class="k">${t.passSubject}</span><span class="v">${escapeHtml(b.subject)} — ${escapeHtml(b.examTitle)}</span></div>
+            <div class="kv"><span class="k">${t.passSchedule}</span><span class="v mono">${dayLabel(b.day)} · ${b.time}</span></div>
+            <div class="kv"><span class="k">${t.passRoom}</span><span class="v">${escapeHtml(b.room)} · ${escapeHtml(b.invigilator)}</span></div>
+          </div>
+          <p class="text-xs muted" style="margin:4px 0 0;">${t.passVerifyNote}</p>
+        </div>
+      `;
+      toggleModal('passModal', true);
+    }
+
+    function printCurrentPass() {
+      const b = state.data.bookings.find(x => x.passCode === state.currentPassCode);
+      if (!b) return;
+      const s = state.data.students.find(x => x.id === b.studentId);
+      const t = tr();
+      document.getElementById('printArea').innerHTML = `
+        <div style="border:2px solid #0f172a;padding:24px;max-width:440px;margin:0 auto;font-family:sans-serif;">
+          <h2 style="margin:0 0 6px;">${t.brandTitle} — ${t.passTitle}</h2>
+          <div style="margin:14px 0;text-align:center;">${buildQrSvg(b.passCode)}<div style="font-family:monospace;font-weight:bold;font-size:18px;margin-top:6px;">${b.passCode}</div></div>
+          <p><strong>${t.passStudent}:</strong> ${escapeHtml(studentName(s))} (${s.id} / ${s.section})</p>
+          <p><strong>${t.passSubject}:</strong> ${escapeHtml(b.subject)} — ${escapeHtml(b.examTitle)}</p>
+          <p><strong>${t.passSchedule}:</strong> ${dayLabel(b.day)} · ${b.time}</p>
+          <p><strong>${t.passRoom}:</strong> ${escapeHtml(b.room)} · ${escapeHtml(b.invigilator)}</p>
+          <p style="font-size:12px;color:#555;margin-top:16px;">${t.passVerifyNote}</p>
+        </div>
+      `;
+      window.print();
+    }
+
+    function renderIntlTab(s) {
+      const t = tr();
+      const map = (st) => st === 'completed' ? ['badge-success', t.intlCompleted]
+        : st === 'registered' ? ['badge-info', t.intlRegistered]
+        : st === 'pending_fee' ? ['badge-warning', t.intlPendingFee]
+        : st === 'docs_missing' ? ['badge-error', t.intlDocsMissing]
+        : ['badge-muted', t.intlNotReg];
+      return `
+        <div class="stack">
+          <div class="card card-pad"><h3 class="card-title">${t.intlTitle}</h3><p class="card-sub">${t.intlSub}</p></div>
+          <div class="grid-3">
+            ${s.international.map(ix => {
+              const [bc, txt] = map(ix.status);
+              return `
+                <div class="card card-pad stack-sm">
+                  <div class="row-between"><strong style="font-size:16px;">${ix.type}</strong><span class="badge ${bc}">${txt}</span></div>
+                  <div>
+                    <div class="kv"><span class="k">${t.dateCol}</span><span class="v mono">${escapeHtml(ix.date)}</span></div>
+                    <div class="kv"><span class="k">${t.intlCenter}</span><span class="v">${escapeHtml(ix.center)}</span></div>
+                    <div class="kv"><span class="k">${t.intlFee}</span><span class="v">${escapeHtml(ix.feeDocs)}</span></div>
+                    <div class="kv"><span class="k">${t.intlDeadline}</span><span class="v mono">${escapeHtml(ix.deadline)}</span></div>
+                    <div class="kv" style="border-top:1px solid var(--border-soft);padding-top:6px;margin-top:4px;"><span class="k">${t.intlResult}</span><span class="v mono">${escapeHtml(ix.score)}</span></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDisciplineTab(s) {
+      const t = tr();
+      return `
+        <div class="stack">
+          <div class="card card-pad stack-sm">
+            <div><h3 class="card-title">${t.disciplineTitle}</h3><p class="card-sub">${t.disciplineSub}</p></div>
+            ${s.discipline.length ? s.discipline.map(d => {
+              const bc = d.status === 'served' ? 'badge-success' : d.status === 'upcoming' ? 'badge-error' : 'badge-warning';
+              const txt = d.status === 'served' ? t.served : d.status === 'upcoming' ? t.upcoming : t.pending;
+              return `
+                <div class="inset">
+                  <div class="row" style="gap:8px;margin-bottom:4px;">
+                    <strong class="text-sm">${escapeHtml(d.type)}</strong>
+                    <span class="badge ${bc}">${txt}</span>
+                    ${d.period && d.status !== 'served' ? `<span class="badge badge-error">${t.blocksExam}</span>` : ''}
+                  </div>
+                  <div class="text-xs muted">${escapeHtml(d.reason)}</div>
+                  <div class="text-xs mono" style="margin-top:4px;">${d.date} (${dayLabel(d.day)})${d.period ? ' · ' + periodObj(d.period).time : ''} · ${escapeHtml(d.location)}</div>
+                </div>
+              `;
+            }).join('') : `<p class="text-xs fw-bold" style="color:var(--success);margin:0;">${t.noDiscipline}</p>`}
+          </div>
+          <div class="card card-pad stack-sm">
+            <h3 class="card-title">${t.noShowHistory}</h3>
+            ${s.noShowLog.length ? s.noShowLog.map(n => `
+              <div class="inset row-between text-xs">
+                <div><div class="fw-semi">${escapeHtml(n.examTitle)}</div><div class="muted">${escapeHtml(n.note)}</div></div>
+                <span class="mono fw-semi" style="color:var(--error);">${n.date} · ${escapeHtml(n.scheduledFor)}</span>
+              </div>
+            `).join('') : '<p class="text-xs muted" style="margin:0;">—</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRequestsTab(s) {
+      const t = tr();
+      const myTickets = state.data.tickets.filter(tk => tk.studentId === s.id);
+      const selectedDropSubj = state.dropSubjectTemp || s.subjects[0];
+      const isCoreDrop = s.grade >= 10 && CORE_UNIVERSITY_SUBJECTS.has(selectedDropSubj);
+
+      const formHtml = state.reqSubTab === 'drop' ? `
+        <form onsubmit="submitRequestForm(event,'drop')" class="stack-sm">
+          <div><label class="text-xs fw-bold" style="display:block;margin-bottom:4px;">${t.dropSelectSubject}</label>
+            <select id="dropSubjInput" class="select" onchange="state.dropSubjectTemp=this.value; renderStudentView();">
+              ${s.subjects.map(sub => `<option value="${escapeHtml(sub)}" ${sub === selectedDropSubj ? 'selected' : ''}>${escapeHtml(sub)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="inset" style="border-color:${isCoreDrop ? 'var(--error)' : 'var(--warning)'};background:${isCoreDrop ? 'var(--error-bg)' : 'var(--warning-bg)'};">
+            <div class="text-xs fw-bold" style="color:${isCoreDrop ? 'var(--error)' : 'var(--warning)'};">${t.dropWarningTitle}</div>
+            <p class="text-xs" style="margin:4px 0 0;">${isCoreDrop ? t.dropWarningCore : t.dropWarningLow}</p>
+          </div>
+          <div><label class="text-xs fw-bold" style="display:block;margin-bottom:4px;">${t.dropReason}</label><textarea id="reqDetailsInput" class="textarea" rows="3" required></textarea></div>
+          <label class="row text-xs" style="align-items:flex-start;flex-wrap:nowrap;cursor:pointer;"><input type="checkbox" required style="margin-top:3px;" /><span>${t.parentConsentCheck}</span></label>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">${t.submitTicket}</button>
+        </form>
+      ` : `
+        <form onsubmit="submitRequestForm(event,'${state.reqSubTab}')" class="stack-sm">
+          <div class="grid-2">
+            <div><label class="text-xs fw-bold" style="display:block;margin-bottom:4px;">${t.categoryLabel}</label>
+              <select id="reqCatInput" class="select"><option value="Exams">${t.catExams}</option><option value="Academic">${t.catAcademic}</option><option value="Conduct">${t.catConduct}</option><option value="Facilities">${t.catFacilities}</option></select>
+            </div>
+            <div><label class="text-xs fw-bold" style="display:block;margin-bottom:4px;">${t.subjectField}</label><input id="reqTitleInput" class="input" required /></div>
+          </div>
+          <div><label class="text-xs fw-bold" style="display:block;margin-bottom:4px;">${t.detailsField}</label><textarea id="reqDetailsInput" class="textarea" rows="3" required></textarea></div>
+          ${state.reqSubTab === 'complaint' ? `<label class="row text-xs" style="cursor:pointer;"><input id="reqConfBox" type="checkbox" /><span>${t.confidentialLabel}</span></label>` : ''}
+          <div class="row-between"><span class="text-xs muted">${t.slaLabel}</span><button type="submit" class="btn btn-primary">${t.submitTicket}</button></div>
+        </form>
+      `;
+
+      const statusBadge = (st) => st === 'approved' ? ['badge-success', t.statusApproved] : st === 'rejected' ? ['badge-error', t.statusRejected] : st === 'review' ? ['badge-warning', t.statusReview] : ['badge-info', t.statusNew];
+
+      return `
+        <div class="grid-2">
+          <div class="card card-pad stack-sm">
+            <h3 class="card-title">${t.requestsTitle}</h3>
+            <div class="row">
+              ${['complaint', 'suggestion', 'drop'].map(k => `<button onclick="state.reqSubTab='${k}'; renderStudentView();" class="btn ${state.reqSubTab === k ? 'btn-primary' : ''}">${k === 'complaint' ? t.reqTabComplaint : k === 'suggestion' ? t.reqTabSuggestion : t.reqTabDrop}</button>`).join('')}
+            </div>
+            ${formHtml}
+          </div>
+          <div class="card card-pad stack-sm">
+            <h3 class="card-title">${t.ticketHistory}</h3>
+            ${myTickets.length ? myTickets.map(tk => {
+              if (tk.confidential && state.kioskMode) return `<div class="inset text-xs muted mono">${tk.id} — [Hidden in Kiosk Mode]</div>`;
+              const [bc, txt] = statusBadge(tk.status);
+              return `
+                <div class="inset stack-sm" style="gap:6px;">
+                  <div class="row-between"><strong class="text-sm">${escapeHtml(tk.title)}</strong><span class="badge ${bc}">${txt}</span></div>
+                  <div class="text-xs muted mono">${tk.id} · ${tk.kind.toUpperCase()} · ${tk.category} · ${tk.createdAt}</div>
+                  <p class="text-xs" style="margin:0;">${escapeHtml(tk.details)}</p>
+                  ${tk.reply ? `<div style="background:var(--surface);padding:8px 10px;border-radius:8px;" class="text-xs"><strong>${t.officerReply}</strong> ${escapeHtml(tk.reply)}</div>` : ''}
+                </div>
+              `;
+            }).join('') : `<p class="text-xs muted" style="margin:0;">${t.noTickets}</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitRequestForm(ev, kind) {
+      ev.preventDefault();
+      const s = getActiveStudent();
+      const id = 'TKT-' + Math.floor(4000 + Math.random() * 5999);
+      let title = '', category = 'Academic', confidential = false;
+      if (kind === 'drop') title = 'Drop ' + document.getElementById('dropSubjInput').value;
+      else {
+        category = document.getElementById('reqCatInput').value;
+        title = document.getElementById('reqTitleInput').value.trim();
+        const cb = document.getElementById('reqConfBox');
+        confidential = cb ? cb.checked : false;
+      }
+      state.data.tickets.unshift({
+        id, studentId: s.id, kind, category, title,
+        details: document.getElementById('reqDetailsInput').value.trim(),
+        confidential, status: 'new', reply: '', createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveData();
+      showToast(`${tr().ticketSubmitted} ${id}`, 'success');
+      renderStudentView();
+    }
+
+    // =========================================================================
+    // ADMIN / DATA WISE ANALYTICS
+    // =========================================================================
+    function renderAdminView() {
+      const t = tr();
+      const tabs = Object.entries(t.adminTabs).map(([key, label]) => `<button onclick="state.adminTab='${key}'; renderAdminView();" class="tab-btn ${state.adminTab === key ? 'active' : ''}">${label}</button>`).join('');
+      let body = '';
+      if (state.adminTab === 'analytics') body = renderAdminAnalytics();
+      else if (state.adminTab === 'queue') body = renderAdminQueue();
+      else if (state.adminTab === 'import') body = renderAdminImport();
+      else if (state.adminTab === 'rooms') body = renderAdminRooms();
+      document.getElementById('adminView').innerHTML = `<div class="tab-strip">${tabs}</div><div class="fade-in">${body}</div>`;
+    }
+
+    function buildBarChartSvg(items, colorVar = 'var(--c1)') {
+      if (!items.length) return '<p class="text-xs muted">—</p>';
+      const maxVal = Math.max(1, ...items.map(i => i.value));
+      const rowH = 30, w = 440, h = items.length * rowH + 10, labelW = 132, barArea = w - labelW - 44;
+      const bars = items.map((it, idx) => {
+        const y = idx * rowH + 5;
+        const bw = Math.max(4, Math.round((it.value / maxVal) * barArea));
+        return `
+          <text x="${labelW - 10}" y="${y + 16}" text-anchor="end" font-size="12" fill="var(--fg)">${escapeHtml(it.label)}</text>
+          <rect x="${labelW}" y="${y + 4}" width="${barArea}" height="16" rx="4" fill="var(--surface)" />
+          <rect x="${labelW}" y="${y + 4}" width="${bw}" height="16" rx="4" fill="${it.color || colorVar}" />
+          <text x="${labelW + barArea + 10}" y="${y + 16}" font-size="12" font-weight="700" fill="var(--fg)">${it.value}</text>
+        `;
+      }).join('');
+      return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;direction:ltr;unicode-bidi:isolate;" dir="ltr">${bars}</svg>`;
+    }
+
+    function renderAdminAnalytics() {
+      const t = tr();
+      const students = state.data.students;
+      const totalMissed = students.reduce((a, s) => a + s.exams.filter(e => e.status === 'missed' || e.status === 'booked').length, 0);
+      const totalNoShows = students.reduce((a, s) => a + s.noShowLog.length, 0);
+      const totalBookings = state.data.bookings.length + totalNoShows;
+      const noShowRate = totalBookings ? Math.round((totalNoShows / totalBookings) * 100) : 0;
+      const highRisk = students.filter(s => calcStudentStats(s).risk === 'high').length;
+
+      const bySubjMap = {};
+      students.forEach(s => s.exams.filter(e => e.status === 'missed' || e.status === 'booked').forEach(e => { bySubjMap[e.subject] = (bySubjMap[e.subject] || 0) + 1; }));
+      const bySubj = Object.entries(bySubjMap).map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value).slice(0, 7);
+
+      const byGradeMap = {};
+      students.forEach(s => { const k = `Grade ${s.grade}`; byGradeMap[k] = (byGradeMap[k] || 0) + s.exams.filter(e => e.status === 'missed' || e.status === 'booked').length; });
+      const byGrade = Object.entries(byGradeMap).map(([label, value]) => ({ label, value, color: 'var(--c2)' })).sort((a, b) => b.value - a.value);
+
+      const slotMap = { free: 0, break: 0, after: 0 };
+      state.data.bookings.forEach(b => { slotMap[b.slotType] = (slotMap[b.slotType] || 0) + 1; });
+      const slotItems = [
+        { label: t.freeSlot, value: slotMap.free, color: 'var(--c2)' },
+        { label: t.breakSlot, value: slotMap.break, color: 'var(--c4)' },
+        { label: t.afterSlot, value: slotMap.after, color: 'var(--c3)' }
+      ];
+
+      const tkMap = { complaint: 0, suggestion: 0, drop: 0 };
+      state.data.tickets.forEach(tk => { tkMap[tk.kind] = (tkMap[tk.kind] || 0) + 1; });
+      const tkItems = [
+        { label: t.reqTabComplaint, value: tkMap.complaint, color: 'var(--error)' },
+        { label: t.reqTabDrop, value: tkMap.drop, color: 'var(--warning)' },
+        { label: t.reqTabSuggestion, value: tkMap.suggestion, color: 'var(--c3)' }
+      ];
+
+      return `
+        <div class="stack">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">${t.adminKpiStudents}</div><div class="kpi-val">${students.length}</div></div>
+            <div class="kpi"><div class="kpi-label">${t.adminKpiMissed}</div><div class="kpi-val" style="color:var(--error);">${totalMissed}</div></div>
+            <div class="kpi"><div class="kpi-label">${t.adminKpiNoShow}</div><div class="kpi-val" style="color:var(--warning);">${noShowRate}%</div></div>
+            <div class="kpi"><div class="kpi-label">${t.adminKpiHighRisk}</div><div class="kpi-val" style="color:var(--error);">${highRisk}</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card card-pad stack-sm"><h3 class="card-title">${t.chartBySubject}</h3>${buildBarChartSvg(bySubj, 'var(--c1)')}</div>
+            <div class="card card-pad stack-sm"><h3 class="card-title">${t.chartByGrade}</h3>${buildBarChartSvg(byGrade, 'var(--c2)')}</div>
+            <div class="card card-pad stack-sm"><h3 class="card-title">${t.chartSlots}</h3>${buildBarChartSvg(slotItems)}</div>
+            <div class="card card-pad stack-sm"><h3 class="card-title">${t.chartReasons}</h3>${buildBarChartSvg(tkItems)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminQueue() {
+      const t = tr();
+      const activeBookings = state.data.bookings.filter(b => b.status === 'booked');
+      return `
+        <div class="stack">
+          <div class="card card-pad stack-sm">
+            <h3 class="card-title">${t.queueBookings}</h3>
+            ${activeBookings.length ? activeBookings.map(b => {
+              const s = state.data.students.find(x => x.id === b.studentId);
+              return `
+                <div class="inset row-between text-xs">
+                  <div>
+                    <div class="fw-bold text-sm">${escapeHtml(s ? studentName(s) : b.studentId)} <span class="mono muted">(${b.studentId})</span></div>
+                    <div>${escapeHtml(b.subject)} — ${escapeHtml(b.examTitle)}</div>
+                    <div class="mono muted">${b.passCode} · ${dayLabel(b.day)} ${b.time} · ${escapeHtml(b.room)}</div>
+                  </div>
+                  <div class="row">
+                    <input id="attScore_${b.passCode}" type="number" min="0" max="100" value="85" class="input mono" style="width:68px;text-align:center;" aria-label="Score" />
+                    <button onclick="markBookingAttended('${b.passCode}')" class="btn btn-success">${t.markAttended}</button>
+                    <button onclick="markBookingNoShow('${b.passCode}')" class="btn btn-danger">${t.markNoShow}</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<p class="text-xs muted" style="margin:0;">${t.noBookingsQueue}</p>`}
+          </div>
+          <div class="card card-pad stack-sm">
+            <h3 class="card-title">${t.queueTickets}</h3>
+            ${state.data.tickets.map(tk => {
+              const s = state.data.students.find(x => x.id === tk.studentId);
+              return `
+                <div class="inset stack-sm" style="gap:8px;">
+                  <div class="row-between">
+                    <div><strong class="text-sm">${escapeHtml(tk.title)}</strong> <span class="text-xs mono muted">${tk.id} · ${escapeHtml(s ? studentName(s) : tk.studentId)} (${tk.studentId})</span></div>
+                    <span class="badge badge-muted mono">${tk.kind.toUpperCase()}${tk.confidential ? ' · Confidential' : ''}</span>
+                  </div>
+                  <p class="text-xs muted" style="margin:0;">${escapeHtml(tk.details)}</p>
+                  <div class="row" style="flex-wrap:wrap;">
+                    <select id="tkSt_${tk.id}" class="select" style="width:auto;">
+                      <option value="new" ${tk.status === 'new' ? 'selected' : ''}>${t.statusNew}</option>
+                      <option value="review" ${tk.status === 'review' ? 'selected' : ''}>${t.statusReview}</option>
+                      <option value="approved" ${tk.status === 'approved' ? 'selected' : ''}>${t.statusApproved}</option>
+                      <option value="rejected" ${tk.status === 'rejected' ? 'selected' : ''}>${t.statusRejected}</option>
+                    </select>
+                    <input id="tkRep_${tk.id}" type="text" class="input" style="flex:1;min-width:180px;" value="${escapeHtml(tk.reply || '')}" placeholder="${t.replyPlaceholder}" />
+                    <button onclick="updateTicketStatus('${tk.id}')" class="btn btn-primary">${t.updateTicket}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function markBookingAttended(passCode) {
+      const b = state.data.bookings.find(x => x.passCode === passCode);
+      if (!b) return;
+      const el = document.getElementById('attScore_' + passCode);
+      const score = Math.max(0, Math.min(100, Number(el ? el.value : 85) || 0));
+      b.status = 'attended';
+      const ex = state.data.students.find(x => x.id === b.studentId).exams.find(e => e.id === b.examId);
+      if (ex) { ex.status = 'completed'; ex.score = score; }
+      saveData();
+      showToast(tr().attendedSuccess, 'success');
+      renderAdminView();
+    }
+
+    function markBookingNoShow(passCode) {
+      const b = state.data.bookings.find(x => x.passCode === passCode);
+      if (!b) return;
+      b.status = 'no_show';
+      const s = state.data.students.find(x => x.id === b.studentId);
+      const ex = s.exams.find(e => e.id === b.examId);
+      if (ex) { ex.status = 'missed'; ex.passCode = null; ex.priority = 'critical'; }
+      s.noShowLog.push({
+        examTitle: `${b.subject} — ${b.examTitle}`,
+        scheduledFor: `${dayLabel(b.day)} ${b.time}`,
+        date: new Date().toISOString().slice(0, 10),
+        note: s.noShowLog.length >= 1 ? 'Escalated to Conduct Office (2+ No-Shows)' : 'Missed booked make-up session'
+      });
+      saveData();
+      showToast(tr().noShowSuccess, 'warning');
+      renderAdminView();
+    }
+
+    function updateTicketStatus(tkId) {
+      const tk = state.data.tickets.find(x => x.id === tkId);
+      if (!tk) return;
+      tk.status = document.getElementById('tkSt_' + tkId).value;
+      tk.reply = document.getElementById('tkRep_' + tkId).value.trim();
+      saveData();
+      showToast(state.lang === 'ar' ? 'تم تحديث التذكرة' : 'Ticket updated', 'success');
+      renderAdminView();
+    }
+
+    function renderAdminImport() {
+      const t = tr();
+      return `
+        <div class="card card-pad stack">
+          <div><h3 class="card-title">${t.importTitle}</h3><p class="card-sub">${t.importDesc}</p></div>
+          <div class="row">
+            <button onclick="downloadCsvTemplate('students')" class="btn">${t.dlStudentsTpl}</button>
+            <button onclick="downloadCsvTemplate('missed')" class="btn">${t.dlMissedTpl}</button>
+            <button onclick="exportAllCsv()" class="btn btn-secondary">${t.exportAllBtn}</button>
+          </div>
+          <div class="inset stack-sm" style="border-style:dashed;">
+            <div class="row"><strong class="text-xs">${t.uploadCsvLabel}:</strong>
+              <select id="importKindSelect" class="select" style="width:auto;"><option value="students">${t.importKindStudents}</option><option value="missed">${t.importKindMissed}</option></select>
+            </div>
+            <input type="file" accept=".csv,text/csv" onchange="handleCsvUpload(event)" class="text-xs" />
+            ${state.pendingImport ? `
+              <div class="inset stack-sm">
+                <div class="text-xs fw-bold">${t.importPreview}: ${state.pendingImport.rows.length} rows (${state.pendingImport.kind})</div>
+                <pre class="mono text-xs" style="margin:0;overflow-x:auto;max-height:130px;">${escapeHtml(state.pendingImport.rows.slice(0, 5).map(r => r.join(' | ')).join('\n'))}</pre>
+                <button onclick="confirmCsvImport()" class="btn btn-primary" style="align-self:flex-start;">${t.confirmImport}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadFile(name, content) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+    function downloadCsvTemplate(kind) {
+      if (kind === 'students') downloadFile('students_template.csv', 'id,pin,nameAr,nameEn,grade,section,advisor\n2026120,6120,زياد العتيبي,Ziad Al-Otaibi,10,10-C,Academic Advisor A\n');
+      else downloadFile('missed_exams_template.csv', 'studentId,subject,title,type,date,priority,deadline\n2026071,Arabic,Essay Quiz 2,Quiz,2026-12-21,urgent,2027-01-14\n');
+    }
+    function exportAllCsv() {
+      let csv = 'type,id,studentId,subjectOrTitle,detail,status,date\n';
+      state.data.bookings.forEach(b => { csv += `BOOKING,${b.passCode},${b.studentId},"${b.subject} - ${b.examTitle}","${b.day} ${b.time}",${b.status},${b.createdAt}\n`; });
+      state.data.tickets.forEach(tk => { csv += `TICKET,${tk.id},${tk.studentId},"${tk.title}","${tk.category}",${tk.status},${tk.createdAt}\n`; });
+      downloadFile('exams_hub_export.csv', csv);
+      showToast(state.lang === 'ar' ? 'تم تصدير ملف CSV' : 'CSV exported', 'success');
+    }
+    function handleCsvUpload(ev) {
+      const file = ev.target.files[0]; if (!file) return;
+      const kind = document.getElementById('importKindSelect').value;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        state.pendingImport = { kind, rows: lines.slice(1).map(l => l.split(',').map(c => c.trim().replace(/^"|"$/g, ''))) };
+        renderAdminView();
+      };
+      reader.readAsText(file);
+    }
+    function confirmCsvImport() {
+      if (!state.pendingImport) return;
+      const { kind, rows } = state.pendingImport;
+      let count = 0;
+      if (kind === 'students') {
+        rows.forEach(r => {
+          if (r.length < 6) return;
+          const [id, pin, nameAr, nameEn, grade, section, advisor] = r;
+          if (!state.data.students.some(s => s.id === id)) {
+            state.data.students.push({
+              id, pin: pin || '1234', nameAr: nameAr || nameEn, nameEn: nameEn || nameAr,
+              grade: Number(grade) || 10, section: section || `${grade}-A`, advisor: advisor || 'Academic Office',
+              subjects: ['Mathematics', 'Physics', 'English', 'Arabic'],
+              freeSlots: [{ day: 'Sun', period: 'P6' }, { day: 'Wed', period: 'P4' }],
+              exams: [], international: INTL_TYPES.map(ix => ({ type: ix, status: 'not_registered', date: '—', center: '—', feeDocs: '—', score: '—', deadline: '—', blockDay: null })),
+              discipline: [], noShowLog: []
+            });
+            count++;
+          }
+        });
+      } else {
+        rows.forEach(r => {
+          if (r.length < 5) return;
+          const [studentId, subject, title, type, date, priority, deadline] = r;
+          const st = state.data.students.find(s => s.id === studentId);
+          if (st) {
+            if (!st.subjects.includes(subject)) st.subjects.push(subject);
+            st.exams.push({ id: 'IMP-' + Math.floor(1000 + Math.random() * 9000), subject, title, type: type || 'Periodic', date, weight: 15, status: 'missed', priority: priority || 'normal', deadline: deadline || '2027-01-20', attempts: 0 });
+            count++;
+          }
+        });
+      }
+      state.pendingImport = null;
+      saveData();
+      showToast(state.lang === 'ar' ? `تم استيراد ${count} سجل بنجاح` : `Imported ${count} record(s)`, 'success');
+      renderAdminView();
+    }
+
+    function renderAdminRooms() {
+      const t = tr();
+      return `
+        <div class="card">
+          <div class="card-header"><div><h3 class="card-title">${t.roomsTitle}</h3><p class="card-sub">${t.roomsDesc}</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t.passSchedule}</th><th>${t.roomCol}</th><th>${t.invigilatorCol}</th><th>${t.capCol}</th><th>${t.usedCol}</th></tr></thead>
+              <tbody>
+                ${PERIODS.map(p => {
+                  const rc = state.data.roomCaps[p.id];
+                  const used = DAYS.reduce((a, d) => a + countSeatsBooked(d.id, p.id), 0);
+                  return `<tr><td class="fw-semi">${periodLabel(p)} <span class="mono text-xs muted">${p.time}</span></td><td>${escapeHtml(rc.room)}</td><td>${escapeHtml(rc.invigilator)}</td><td><input type="number" min="1" max="60" value="${rc.cap}" class="input mono" style="width:76px;" onchange="updateRoomCap('${p.id}', this.value)" /></td><td class="mono">${used}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    function updateRoomCap(periodId, val) {
+      state.data.roomCaps[periodId].cap = Math.max(1, Number(val) || 1);
+      saveData();
+      showToast(tr().saveCap, 'success');
+    }
+
+    function renderSettings() {
+      const t = tr();
+      document.getElementById('settingsTitle').textContent = t.settingsTitle;
+      document.getElementById('settingsBody').innerHTML = `
+        <label class="inset row-between" style="flex-wrap:nowrap;cursor:pointer;">
+          <div><div class="fw-bold">${t.kioskToggleTitle}</div><div class="muted" style="margin-top:2px;">${t.kioskToggleDesc}</div></div>
+          <input type="checkbox" ${state.kioskMode ? 'checked' : ''} onchange="state.kioskMode=this.checked; resetKioskTimer(); render();" />
+        </label>
+        <label class="inset row-between" style="flex-wrap:nowrap;cursor:pointer;">
+          <div><div class="fw-bold">${t.pinToggleTitle}</div><div class="muted" style="margin-top:2px;">${t.pinToggleDesc}</div></div>
+          <input type="checkbox" ${state.pinEnabled ? 'checked' : ''} onchange="state.pinEnabled=this.checked; render();" />
+        </label>
+        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border-soft);">
+          <button onclick="resetDemoData()" class="btn btn-danger">${state.confirmResetArmed ? t.resetConfirm : t.resetDataBtn}</button>
+          <button onclick="state.confirmResetArmed=false; toggleModal('settingsModal', false)" class="btn btn-primary">${t.close}</button>
+        </div>
+      `;
+    }
+    function resetDemoData() {
+      if (!state.confirmResetArmed) { state.confirmResetArmed = true; renderSettings(); return; }
+      state.confirmResetArmed = false;
+      state.data = createInitialData();
+      saveData();
+      state.activeStudentId = null;
+      toggleModal('settingsModal', false);
+      showToast(tr().resetDone, 'success');
+      render();
+    }
+
+    function printStudentSlip(studentId) {
+      const s = state.data.students.find(x => x.id === studentId); if (!s) return;
+      const stats = calcStudentStats(s);
+      const t = tr();
+      const myBookings = state.data.bookings.filter(b => b.studentId === s.id && b.status === 'booked');
+      document.getElementById('printArea').innerHTML = `
+        <div style="font-family:sans-serif;color:#0f172a;">
+          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
+            <div><h2 style="margin:0;">${t.brandTitle} — Student Status Slip</h2><div style="font-size:12px;color:#555;">Generated: ${new Date().toISOString().slice(0, 10)} (Synthetic Demo Data)</div></div>
+            <div style="text-align:right;font-family:monospace;"><div><strong>ID:</strong> ${s.id}</div><div><strong>Grade:</strong> ${s.section}</div></div>
+          </div>
+          <p><strong>${t.passStudent}:</strong> ${escapeHtml(studentName(s))} | <strong>${t.kpiAvg}:</strong> ${stats.avg}% | <strong>${t.kpiMissed}:</strong> ${stats.outstanding.length} | <strong>${t.noShowAlert}</strong> ${s.noShowLog.length}</p>
+          <h3 style="margin:14px 0 6px;">${t.kpiMissed}</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr style="background:#f3f4f6;"><th style="border:1px solid #d1d5db;padding:6px;">Subject</th><th style="border:1px solid #d1d5db;padding:6px;">Exam</th><th style="border:1px solid #d1d5db;padding:6px;">Priority</th><th style="border:1px solid #d1d5db;padding:6px;">Deadline</th><th style="border:1px solid #d1d5db;padding:6px;">Status</th></tr></thead>
+            <tbody>${stats.outstanding.length ? stats.outstanding.map(e => `<tr><td style="border:1px solid #d1d5db;padding:6px;">${escapeHtml(e.subject)}</td><td style="border:1px solid #d1d5db;padding:6px;">${escapeHtml(e.title)}</td><td style="border:1px solid #d1d5db;padding:6px;">${e.priority}</td><td style="border:1px solid #d1d5db;padding:6px;">${e.deadline || '—'}</td><td style="border:1px solid #d1d5db;padding:6px;">${e.status}</td></tr>`).join('') : '<tr><td colspan="5" style="border:1px solid #d1d5db;padding:6px;">None</td></tr>'}</tbody>
+          </table>
+          <h3 style="margin:14px 0 6px;">Booked Make-up Passes</h3>
+          <ul style="font-size:12px;">${myBookings.length ? myBookings.map(b => `<li><strong>${b.passCode}</strong>: ${escapeHtml(b.subject)} (${dayLabel(b.day)} ${b.time}, ${escapeHtml(b.room)})</li>`).join('') : '<li>None</li>'}</ul>
+          <h3 style="margin:14px 0 6px;">Discipline / Detention</h3>
+          <ul style="font-size:12px;">${stats.activeDiscipline.length ? stats.activeDiscipline.map(d => `<li><strong>${escapeHtml(d.type)}</strong> — ${d.date} (${escapeHtml(d.location)}): ${escapeHtml(d.reason)}</li>`).join('') : '<li>None</li>'}</ul>
+          <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:12px;"><div>Student Signature: __________________</div><div>Parent Signature: __________________</div><div>Exams Officer: __________________</div></div>
+        </div>
+      `;
+      window.print();
+    }
+
+    startKioskLoop();
+    render();
+  </script>
+</body>
+</html>
