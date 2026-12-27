@@ -9,11 +9,11 @@
   <meta property="og:title" content="Academic & Exams Operations Hub — Interactive Prototype" />
   <meta property="og:description" content="A bilingual K–12 academic & exam operations case study with conflict-free scheduling, digital QR passes, international exam tracking, and Data Wise analytics. Concept by Ghassan Azzam." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./cover.jpg" />
+  <meta property="og:image" content="./cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Academic & Exams Operations Hub — Interactive Prototype" />
   <meta name="twitter:description" content="Interactive bilingual (EN/AR) K–12 academic & exams operations prototype designed by Ghassan Azzam." />
-  <meta name="twitter:image" content="./cover.jpg" />
+  <meta name="twitter:image" content="./cover.png" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -1045,7 +1045,7 @@
 
       const students = [
         {
-          id: '2026071', pin: '1071', nameAr: 'طارق المنصور', nameEn: 'Tariq Al-Mansoor',
+          id: '2026071', pin: '1071', nameAr: 'كامل', nameEn: 'Kamel',
           grade: 10, section: '10-A', advisor: 'Academic Advisor A',
           subjects: ['Mathematics', 'Physics', 'Chemistry', 'English', 'Business', 'Arabic'],
           freeSlots: [
@@ -1084,7 +1084,7 @@
           ]
         },
         {
-          id: '2026082', pin: '2082', nameAr: 'سارة الكواري', nameEn: 'Sara Al-Kuwari',
+          id: '2026082', pin: '2082', nameAr: 'روبرت', nameEn: 'Robert',
           grade: 12, section: '12-B', advisor: 'College Advisor B',
           subjects: ['Calculus', 'Economics', 'Physics', 'English', 'Biology', 'Arabic'],
           freeSlots: [
@@ -1114,7 +1114,7 @@
           noShowLog: []
         },
         {
-          id: '2026093', pin: '3093', nameAr: 'عمر الدوسري', nameEn: 'Omar Al-Dosari',
+          id: '2026093', pin: '3093', nameAr: 'انجلينا', nameEn: 'Angelina',
           grade: 8, section: '8-C', advisor: 'Academic Advisor C',
           subjects: ['Mathematics', 'Science', 'English', 'Arabic', 'History', 'IT'],
           freeSlots: [
@@ -1137,7 +1137,7 @@
           noShowLog: []
         },
         {
-          id: '2026104', pin: '4104', nameAr: 'لينا حداد', nameEn: 'Lina Haddad',
+          id: '2026104', pin: '4104', nameAr: 'صوفيا', nameEn: 'Sophia',
           grade: 11, section: '11-A', advisor: 'Academic Advisor A',
           subjects: ['Mathematics', 'Chemistry', 'Biology', 'English', 'French', 'Arabic'],
           freeSlots: [
@@ -1164,7 +1164,7 @@
           noShowLog: []
         },
         {
-          id: '2026115', pin: '5115', nameAr: 'يوسف الخالدي', nameEn: 'Yousef Al-Khalidi',
+          id: '2026115', pin: '5115', nameAr: 'كامل', nameEn: 'Kamel',
           grade: 9, section: '9-B', advisor: 'Academic Advisor D',
           subjects: ['Mathematics', 'Biology', 'Geography', 'Computer Science', 'English', 'Arabic'],
           freeSlots: [
@@ -2362,7 +2362,7 @@
       URL.revokeObjectURL(url);
     }
     function downloadCsvTemplate(kind) {
-      if (kind === 'students') downloadFile('students_template.csv', 'id,pin,nameAr,nameEn,grade,section,advisor\n2026120,6120,زياد العتيبي,Ziad Al-Otaibi,10,10-C,Academic Advisor A\n');
+      if (kind === 'students') downloadFile('students_template.csv', 'id,pin,nameAr,nameEn,grade,section,advisor\n2026120,6120,روبرت,Robert,10,10-C,Academic Advisor A\n');
       else downloadFile('missed_exams_template.csv', 'studentId,subject,title,type,date,priority,deadline\n2026071,Arabic,Essay Quiz 2,Quiz,2026-12-21,urgent,2027-01-14\n');
     }
     function exportAllCsv() {
